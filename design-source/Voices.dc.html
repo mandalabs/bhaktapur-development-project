@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voices: Every Brick Tells a Story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;family=Mukta:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"DM Sans","Mukta",system-ui,sans-serif}
+a{color:inherit}
+html{scroll-behavior:smooth}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E07A3C;outline-offset:3px}
+.serif{font-family:"Playfair Display","Noto Serif Devanagari",Georgia,serif}
+.news{font-family:"Newsreader","Playfair Display",Georgia,serif}
+.corm{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px 12px;min-height:44px;box-sizing:border-box;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:filter .18s ease}
+.btn:hover{filter:brightness(.88)}
+.nl{transition:color .18s ease;text-decoration:none}
+.nl:hover,.nl:focus-visible{color:var(--accent-sm) !important}
+.scrollx{overflow-x:auto;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+.hdr{--nav-fg:var(--text)}
+@supports (animation-timeline: scroll()){
+  .hdr-over{animation:hdrBg linear both;animation-timeline:scroll();animation-range:0px 240px}
+  .hero-under{margin-top:-101px}
+  @keyframes hdrBg{from{background-color:transparent;--nav-fg:#FFFFFF}to{background-color:var(--bg);--nav-fg:var(--text)}}
+}
+@media (max-width:1400px){.hdr-over{animation:none}.hero-under{margin-top:0}}
+.topbar{display:flex;align-items:stretch;justify-content:space-between;height:40px}
+.cell{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.tbtn{background:none;border:0;padding:0;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;font:inherit}
+.mainrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
+.nav-left{justify-self:start;display:flex;align-items:stretch;padding-left:clamp(16px,4vw,80px)}
+.mainrow .logo-cell{align-self:center}
+.nav-right{justify-self:end;display:flex;align-items:stretch}
+.visit{display:flex;align-items:center;justify-content:center;padding:0 clamp(24px,2vw,80px);height:59px;border-left:1px solid var(--stroke);font-size:16px;font-weight:700;letter-spacing:.16em;text-decoration:none}
+@media (max-width:1400px){
+  .mainrow{grid-template-columns:minmax(0,1fr) auto}
+  .logo-cell{grid-column:1;grid-row:1;justify-self:start;padding:0 16px}
+  .nav-right{grid-column:2;grid-row:1;justify-self:end}
+  .nav-right .navlinks{display:none}
+  .nav-left{grid-column:1 / -1;grid-row:2;justify-self:stretch;border-top:1px solid var(--stroke);padding:0 8px}
+  .nav-left .extra{display:flex !important}
+}
+@media (max-width:640px){.cell-wide{padding:0 12px !important;width:auto !important}}
+.foot-col{display:flex;flex-direction:column;gap:20px;padding:10px;font-size:16px;font-weight:700;line-height:28px}
+.foot-col a{text-decoration:none;transition:color .18s ease}
+.foot-col a:hover{color:var(--accent-sm)}
+.tool-in{font:inherit;font-size:16px;height:42px;border:1px solid var(--stroke);border-radius:0;background:transparent;color:var(--text);box-sizing:border-box}
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .reveal{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    .reveal-2{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 8% cover 32%}
+    .reveal-3{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 16% cover 38%}
+    .hero-img{animation:bdp-zoom linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    .hero-copy{animation:bdp-lift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  }
+}
+@keyframes bdp-rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+/* Subtle float: each content block drifts up a little faster than the page as it passes through view */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    :where(section > *:not(.bt-track, .ww-stick)){animation:bdp-float linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    #top > *,.ww > *,.ex > *,.bt-intro{animation:none}
+  }
+}
+@keyframes bdp-float{from{translate:0 28px}to{translate:0 -28px}}
+@keyframes bdp-zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes bdp-lift{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px)}}
+.vo-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:start;padding-bottom:110px;scroll-margin-top:120px}
+@media (max-width:1000px){.vo-row{grid-template-columns:minmax(0,1fr);padding-bottom:72px}}
+.vo-media{aspect-ratio:750 / 395;background:#FFFBF4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.player{background:#202020;border:1px solid #3A3A3A;border-radius:8px;padding:16px}
+.pl-chip{font:inherit;font-size:13px;min-height:32px;padding:0 12px;border:0;border-radius:4px;cursor:pointer;transition:color .18s ease}
+.pl-chip[aria-pressed="false"]:hover{color:#FFFFFF !important}
+.pl-play{width:46px;height:46px;flex:0 0 auto;border:0;border-radius:4px;background:#B45115;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;transition:filter .18s ease}
+.pl-play:hover{filter:brightness(1.12)}
+.pl-track{position:relative;height:3px;background:#4D4D4D;border-radius:2px;margin-top:10px}
+.pl-dot{position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#FFFFFF}
+.vo-transcript p{margin:0 0 14px;font-size:16px;line-height:24px;color:var(--body)}
+.vo-transcript p:last-child{margin-bottom:0}
+@media (min-width:1001px){
+  .vo-row{height:620px;align-items:stretch;margin-bottom:110px;padding-bottom:0}
+  .vo-media{aspect-ratio:auto;height:100%}
+  .vo-media img{height:100%}
+  .vo-side{height:100%;min-height:0}
+  .vo-transcript{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--stroke) transparent}
+}
+
+/* Page loader: the logo's four bricks stack, then the page shows */
+.ld{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);color:var(--text);visibility:hidden;opacity:0;pointer-events:none}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld-stack{display:grid;grid-template-columns:62px 62px;grid-template-rows:31px 31px;gap:7px}
+.ld-b{display:block;box-sizing:border-box}
+.ld-b.f{background:currentColor}
+.ld-b.o{border:2px solid currentColor}
+.ld-word{line-height:1;text-align:center}
+.ld-word b{display:block;font-size:20px;font-weight:500;letter-spacing:.24em;padding-left:.24em}
+.ld-word span{display:block;margin-top:6px;font-size:10px;font-weight:500;letter-spacing:.06em}
+@media (prefers-reduced-motion: no-preference){
+  .ld{animation:ldOut 1.2s ease both}
+  .ld-b{animation:ldDrop .45s cubic-bezier(.25,1.5,.5,1) both}
+  .ld-b:nth-child(3){animation-delay:.05s}
+  .ld-b:nth-child(4){animation-delay:.2s}
+  .ld-b:nth-child(1){animation-delay:.35s}
+  .ld-b:nth-child(2){animation-delay:.5s}
+}
+@keyframes ldOut{0%,74%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ldDrop{0%{opacity:0;transform:translateY(-90px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ldWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="--bg: {{ c.bg }}; --bg2: {{ c.bg2 }}; --text: {{ c.text }}; --body: {{ c.body }}; --muted: {{ c.muted }}; --label: {{ c.label }}; --dim: {{ c.dim }}; --accent: {{ c.accent }}; --accent-sm: {{ c.accentSm }}; --accent-bar: #B45115; --stroke: {{ c.stroke }}; --btn-bg: {{ c.btnBg }}; --btn-fg: {{ c.btnFg }}; --line-filter: {{ c.lineFilter }}; --art-filter: {{ c.artFilter }}; width: 100%; background: var(--bg); color: var(--text); transition: background-color .25s ease, color .25s ease;">
+
+<!-- PAGE LOADER -->
+<div class="ld" aria-hidden="true">
+  <div class="ld-in">
+    <span class="ld-stack"><span class="ld-b f"></span><span class="ld-b o"></span><span class="ld-b o"></span><span class="ld-b f"></span></span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="{{ hdrClass }}" style="position: sticky; top: 0; z-index: 30; background: var(--bg);">
+  <div class="topbar">
+    <div class="cell cell-wide" role="group" aria-label="Theme" style="width: 227px; border-right: 1px solid var(--stroke);">
+      <button type="button" class="tbtn" onClick="{{ setLight }}" aria-pressed="{{ isLight }}" aria-label="Light theme" style="color: {{ sunColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+      <span aria-hidden="true" style="color: var(--muted);">|</span>
+      <button type="button" class="tbtn" onClick="{{ setDark }}" aria-pressed="{{ isDark }}" aria-label="Dark theme" style="color: {{ moonColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>
+      </button>
+    </div>
+    <div style="display: flex; align-items: stretch;">
+      <div class="cell cell-wide" role="group" aria-label="Language" style="border-left: 1px solid var(--stroke); width: 209px; box-sizing: border-box;">
+        <button type="button" class="tbtn" onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="width: auto; padding: 0 6px; font-size: 15px; font-weight: 700; color: {{ enColor }};">EN</button>
+        <span aria-hidden="true" style="color: var(--muted);">|</span>
+        <button type="button" class="tbtn" lang="ne" onClick="{{ setNe }}" aria-pressed="{{ isNe }}" style="width: auto; padding: 0 6px; font-family: Mukta, sans-serif; font-size: 16px; font-weight: 600; color: {{ neColor }};">नेपाली</button>
+      </div>
+    </div>
+  </div>
+  <div class="mainrow">
+    <nav aria-label="Main" class="nav-left scrollx">
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 0; white-space: nowrap;">
+        <sc-for list="{{ navL }}" as="n" hint-placeholder-count="5">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li class="extra" style="display: none;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+    </nav>
+    <a href="/" class="logo-cell" aria-label="Bhaktapur Development Project, home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--nav-fg); padding: 8px 0;">
+      <span aria-hidden="true" style="display: grid; grid-template-columns: 26px 26px; grid-template-rows: 13px 13px; column-gap: 3px; row-gap: 3px;">
+        <span style="background: currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="background: currentColor;"></span>
+      </span>
+      <span style="line-height: 1;">
+        <span style="display: block; font-size: 17px; font-weight: 500; letter-spacing: .2em; margin-right: -.2em;">BHAKTAPUR</span>
+        <span aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 9px; font-weight: 500; margin-top: 5px;"><span>D</span><span>E</span><span>V</span><span>E</span><span>L</span><span>O</span><span>P</span><span>M</span><span>E</span><span>N</span><span>T</span><span style="width: 4px;"></span><span>P</span><span>R</span><span>O</span><span>J</span><span>E</span><span>C</span><span>T</span></span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <ul class="navlinks scrollx" style="list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; gap: 0; white-space: nowrap; align-items: stretch;">
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+      <a href="/visit" class="visit nl" style="color: {{ visitColor }}; background: {{ visitBg }};">VISIT</a>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE HEAD -->
+<section style="background: var(--bg); padding: 100px clamp(16px, 4.2vw, 80px) 48px;">
+  <p style="margin: 0 0 16px; font-size: 18px; font-style: italic; font-weight: 500; text-transform: uppercase; color: var(--text);">Audio narration &amp; transcripts · QR exhibition companion</p>
+  <h1 class="serif" style="margin: 0; font-size: clamp(48px, 4.4vw, 64px); font-weight: 700; line-height: 1.1;">Voices</h1>
+  <p style="margin: 20px 0 0; max-width: 48rem; font-size: 22px; font-weight: 500; line-height: 32px; color: var(--muted);">Recorded accounts from the exhibition, a voice from the project years and a young painter, recorded in Nepali with full written transcripts.</p>
+</section>
+
+<div style="display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 16px; padding: 10px clamp(16px, 4vw, 80px);">
+  <div style="position: relative; width: min(305px, 100%);">
+    <label for="tb-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">{{ searchLabel }}</label>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 12px; top: 13px; color: var(--text); pointer-events: none;"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="tb-search" class="tool-in" type="search" value="{{ q }}" onInput="{{ setQ }}" onChange="{{ setQ }}" placeholder="Search" style="width: 100%; padding: 0 12px 0 36px;">
+  </div>
+</div>
+
+
+<!-- STORIES -->
+<section aria-label="Recordings" style="background: var(--bg); padding: 60px clamp(16px, 4.2vw, 80px) 80px;">
+  <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+    <div style="border: 1px dashed var(--stroke); padding: 48px 24px; text-align: center; margin-bottom: 40px;">
+      <p class="serif" style="margin: 0; font-size: 28px; font-weight: 700;">No recordings match</p>
+      <p style="margin: 10px 0 20px; font-size: 16px; color: var(--muted);">Try another word, or show every theme.</p>
+      <button type="button" class="btn" onClick="{{ clearFilters }}" style="background: var(--btn-bg); color: var(--btn-fg);">Show all recordings</button>
+    </div>
+  </sc-if>
+  <sc-for list="{{ stories }}" as="s" hint-placeholder-count="3">
+    <article id="{{ s.id }}" class="vo-row reveal" aria-labelledby="{{ s.hid }}">
+      <div class="vo-media">
+        <sc-if value="{{ s.hasImg }}" hint-placeholder-val="{{ true }}">
+          <img src="{{ s.img }}" alt="{{ s.alt }}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </sc-if>
+        <sc-if value="{{ s.noImg }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 14px; color: #6B6B6B; padding: 24px; text-align: center;">{{ s.imgNote }}</span>
+        </sc-if>
+      </div>
+      <div class="vo-side" style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+        <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 13px; font-style: italic; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: var(--text)">{{ s.meta }}</p><h2 id="{{ s.hid }}" class="corm" style="margin: 0; font-size: clamp(28px, 2.2vw, 34px); font-weight: 600; line-height: 1.15; color: var(--accent)">{{ s.title }}</h2></div>
+        
+        <div class="player" role="group" aria-label="{{ s.playerLabel }}">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+            <span style="font-size: 15px; font-weight: 500; color: #FFFFFF;">Audio guide</span>
+            <div role="group" aria-label="Recording language" style="display: flex; gap: 4px;">
+              <button type="button" class="pl-chip" onClick="{{ s.setNe }}" aria-pressed="{{ s.isNe }}" style="background: {{ s.neBg }}; color: {{ s.neFg }};">Nepali</button>
+              <button type="button" class="pl-chip" onClick="{{ s.setEn }}" aria-pressed="{{ s.isEn }}" style="background: {{ s.enBg }}; color: {{ s.enFg }};">English</button>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px; margin-top: 14px;">
+            <button type="button" class="pl-play" onClick="{{ s.toggle }}" aria-label="{{ s.playLabel }}" aria-pressed="{{ s.playing }}">
+              <sc-if value="{{ s.notPlaying }}" hint-placeholder-val="{{ true }}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
+              </sc-if>
+              <sc-if value="{{ s.playing }}" hint-placeholder-val="{{ false }}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>
+              </sc-if>
+            </button>
+            <div style="flex: 1 1 auto; min-width: 0;">
+              <div style="display: flex; justify-content: space-between; font-size: 13px; color: #BABABA;"><span>0:00</span><span>{{ s.length }}</span></div>
+              <div class="pl-track"><span class="pl-dot"></span></div>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px;">
+            <span style="font-size: 13px; color: #BABABA; margin-right: 6px;">Speed</span>
+            <sc-for list="{{ s.speeds }}" as="v" hint-placeholder-count="5">
+              <button type="button" class="pl-chip" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="background: {{ v.bg }}; color: {{ v.fg }};">{{ v.label }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ s.playing }}" hint-placeholder-val="{{ false }}">
+            <p aria-live="polite" style="margin: 12px 0 0; font-size: 13px; color: #E07A3C;">{{ s.pendingNote }}</p>
+          </sc-if>
+        </div>
+        <p style="margin: 8px 0 0; font-size: 13px; color: var(--muted);">{{ s.transcriptLabel }}</p>
+        <div class="vo-transcript">
+          <sc-for list="{{ s.paras }}" as="p" hint-placeholder-count="3">
+            <p>{{ p }}</p>
+          </sc-for>
+        </div>
+      </div>
+    </article>
+  </sc-for>
+</section>
+
+<!-- WALL OF STORIES -->
+<section id="wall" aria-labelledby="wall-h" style="background: var(--bg); border-top: 1px solid var(--stroke); padding: 100px clamp(16px, 4.2vw, 80px); scroll-margin-top: 110px;">
+  <div style="display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start;">
+    <div style="flex: 1 1 380px; max-width: 560px;">
+      <p style="margin: 0 0 12px; font-size: 13px; font-style: italic; font-weight: 500; text-transform: uppercase;">At the exhibition and from your phone</p>
+      <h2 id="wall-h" class="serif" style="margin: 0; font-size: 40px; font-weight: 700; line-height: 1.15; color: var(--accent);">The Wall of Stories</h2>
+      <p style="margin: 20px 0 0; font-size: 18px; font-weight: 500; line-height: 28px; color: var(--body);">Write what you want for this city. Cards written at Bhaktapur Durbar Square are pinned to the wall and copied here.</p>
+    </div>
+    <div style="flex: 1 1 420px; max-width: 640px;">
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ sendCard }}" style="display: flex; flex-direction: column; gap: 14px;">
+          <label for="wall-card" style="font-size: 15px; font-weight: 700;">Your card</label>
+          <textarea id="wall-card" rows="5" maxlength="280" value="{{ card }}" onInput="{{ setCard }}" onChange="{{ setCard }}" placeholder="What do you want for Bhaktapur?" class="tool-in" style="height: auto; padding: 14px; font-size: 16px; line-height: 24px; resize: vertical;"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+            <span style="font-size: 13px; color: var(--muted);">{{ cardCount }} / 280 · Shown after a quick check</span>
+            <button type="submit" class="btn" style="background: var(--btn-bg); color: var(--btn-fg);">Add my card</button>
+          </div>
+        </form>
+      </sc-if>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="border: 1px solid var(--stroke); padding: 28px;">
+          <p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">Card added</p>
+          <p style="margin: 8px 0 18px; font-size: 16px; line-height: 24px; color: var(--muted);">It will appear on this page after a quick check.</p>
+          <button type="button" class="btn" onClick="{{ resetCard }}" style="background: var(--btn-bg); color: var(--btn-fg);">Write another card</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background: var(--bg); padding: 100px clamp(16px, 4vw, 80px) 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 40px;">
+    <ul aria-label="Partners" style="list-style: none; margin: 0; padding: 16px 0; width: 183px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 32px;">
+      <li style="width: 130px;"><img src="/images/1e98a0233822bbe7aa2359fe7c5b18ed.png" alt="Emblem of Nepal" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 175px;"><img src="/images/196e227ea9710dbe99be64c4cc30628c.png" alt="German Cooperation, implemented by GIZ" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 130px;"><img src="/images/7edbd2bc361c1e2ed9b09095361f0ef4.png" alt="Federal Ministry for Economic Cooperation and Development (BMZ)" style="width: 100%; height: auto; display: block;"></li>
+    </ul>
+    <nav aria-label="Quick links" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Quick Links</h2>
+      <a href="/">Home</a>
+      <a href="/project">Project</a>
+      <a href="/exhibition">Exhibition</a>
+      <a href="/then-and-now">Then &amp; Now</a>
+      <a href="/voices">Voices</a>
+    </nav>
+    <nav aria-label="Explore" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Explore</h2>
+      <a href="/timeline">Timeline</a>
+      <a href="/resources">Resources</a>
+      <a href="/partners">Partners</a>
+      <a href="/photo-archive">Photo archive</a>
+      <a href="/contact">Contact</a>
+      <a href="/visit">Visit</a>
+    </nav>
+    <nav aria-label="Others" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Others</h2>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#cookies">Cookies Policies</a>
+    </nav>
+  </div>
+  <img src="/images/4fd392dc9de33e1ed87fe1121cdbdf93.png" alt="" aria-hidden="true" style="display: block; width: 100%; max-width: 1760px; height: auto; margin: 40px auto 0; filter: var(--line-filter); opacity: .3;">
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ lang: 'en', theme: null }, { q: '', themeFilter: 'all', players: {}, playingId: null, card: '', sent: false });
+
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const dark = theme === 'dark';
+    const c = dark ? {
+      bg: '#000000', bg2: '#111111', text: '#FFFFFF', body: '#FFFFFF', muted: '#BABABA', label: '#8C8C8C', dim: '#8C8C8C',
+      accent: '#B45115', accentSm: '#E07A3C', stroke: '#4D4D4D', btnBg: '#FFFFFF', btnFg: '#171717',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'none', artFilter: 'none', activeBg: '#1E1E1E'
+    } : {
+      bg: '#FFFFFF', bg2: '#F5F3F0', text: '#171717', body: '#333333', muted: '#5C5C5C', label: '#6B6B6B', dim: '#767676',
+      accent: '#B45115', accentSm: '#A9480F', stroke: '#CFCFCF', btnBg: '#171717', btnFg: '#FFFFFF',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'invert(1)', artFilter: 'brightness(.45) saturate(1.4)', activeBg: '#F3EDE6'
+    };
+    const lang = this.state.lang;
+    const ne = lang === 'ne';
+    const NAVL = [
+      { id: 'home', en: 'Home', ne: 'गृहपृष्ठ', href: '/' },
+      { id: 'project', en: 'Project', ne: 'परियोजना', href: '/project' },
+      { id: 'exhibition', en: 'Exhibition', ne: 'प्रदर्शनी', href: '/exhibition' },
+      { id: 'thennow', en: 'Then & Now', ne: 'तब र अहिले', href: '/then-and-now' },
+      { id: 'voices', en: 'Voices', ne: 'आवाजहरू', href: '/voices' }
+    ];
+    const NAVR = [
+      { id: 'timeline', en: 'Timeline', ne: 'समयरेखा', href: '/timeline' },
+      { id: 'resources', en: 'Resources', ne: 'स्रोत सामग्री', href: '/resources' },
+      { id: 'partners', en: 'Partners', ne: 'साझेदार', href: '/partners' },
+      { id: 'archive', en: 'Photo Archive', ne: 'फोटो अभिलेख', href: '/photo-archive' },
+      { id: 'contact', en: 'Contact', ne: 'सम्पर्क', href: '/contact' }
+    ];
+    const ACTIVE = 'voices';
+    const mk = (n) => ({ label: ne ? n.ne : n.en, href: n.href, current: n.id === ACTIVE ? 'page' : 'false', color: n.id === ACTIVE ? c.accentSm : 'var(--nav-fg)', weight: n.id === ACTIVE ? 700 : 500, bg: n.id === ACTIVE ? c.activeBg : 'transparent', outline: n.id === ACTIVE ? c.stroke : 'transparent' });
+    let pageVals = {};
+    const STORIES = [
+      { id: 'narrative', theme: 'Narration', meta: 'Narration · The exhibition · About 2 min 20 sec', title: 'What this exhibition is', length: '2:20', img: '/images/6861ceb23badb956aefabb9a2019fa14.jpg', alt: 'Bhaktapur Durbar Square at dawn, pigeons rising over the brick-paved square',
+        transcriptEn: 'Transcript, English. Read in Nepali by a Bhaktapur voice.',
+        paras: [
+          'Stand still for a moment.',
+          'A bell. A motorbike. Somebody’s radio. People have been making those sounds in this square for a very long time.',
+          'Fifty years ago it did not look like this. The earthquake of 1934 had brought much of the city down. The trade with Tibet that once made Bhaktapur rich had dried up. Families with money had gone to Kathmandu, and most of those who stayed farmed. The buildings you came here to photograph were propped up with timber, or they were not there at all.',
+          'Then something small and faintly unlikely happened. In 1970 Nepal’s Crown Prince married, and Germany needed a wedding present. Someone at the German embassy suggested that instead of sending a gift to put on a shelf, they should restore a building. They chose the Pujari Math at Dattatreya Square, a priests’ house that was close to falling down.',
+          'It worked. And it grew.',
+          'In 1974, Nepal and Germany began the Bhaktapur Development Project. It ran for twelve years. More than two hundred and fifty old buildings were repaired. But it also laid drains and water pipes, paved the streets and sorted out the rubbish, because the people running it understood that a heritage city is not a monument. It is somewhere people live. At its busiest, twelve hundred people from Bhaktapur were working on it every day.',
+          'In 1986 the project ended. That is where this exhibition really begins.',
+          'Look at the dates under these photographs. Most of what is standing around you was repaired after 1986. Not by a project. By this city’s own masons, carpenters and carvers, by the Municipality, and by families who mend these houses because the houses are theirs. When the earthquake came again in 2015, Bhaktapur did it again.',
+          'That work is going on somewhere in this city this week.',
+          'Forty photographs hang along this corridor. The old ones are black and white. The new ones were taken this year. In a few places you will see one building three times. Falling down. Drawn by hand, before any work began. And standing today.',
+          'At the far end there are ten paintings by schoolchildren from here. We asked them one question. How do you want to see Bhaktapur in ten years.',
+          'Every brick in this square was made by hand. When one fails, somebody makes another.',
+          'That is the whole story.'
+        ] },
+      { id: 'rajendra', theme: 'A voice from Then', meta: 'A voice from Then · The project years · About 80 sec', title: 'Rajendra ji: what this square looked like', length: '1:20', img: '', imgNote: '[Photograph of Rajendra ji, with his signed release]',
+        transcriptEn: 'Transcript, English. The recording opens on his first answer, in his own voice.',
+        paras: [
+          '[Transcript to be added after the recording.]',
+          'He is asked four things and left to talk: what this square looked like the first time he came to work here; the first thing he was asked to do; what people in Bhaktapur said about the work as it went on; and what is still standing that he worked on.',
+          '[Rajendra ji’s full name as he wants it published] worked on the Bhaktapur Development Project from [year] to [year].'
+        ] },
+      { id: 'student', theme: 'A voice from Next', meta: 'A voice from Next · Recorded 29 December 2026 · About 60 sec', title: 'What should Bhaktapur never lose?', length: '1:00', img: '/images/a493dfa71a287e0b1fc2492c880d1bf0.jpg', alt: 'Painting of children flying kites in a Bhaktapur square, with solar panels on the temple roofs',
+        transcriptEn: 'Transcript, English. Recorded at the painting competition, with a guardian’s consent.',
+        paras: [
+          '[Transcript to be added after the recording on 29 December.]',
+          'One of the thirty students from the painting competition talks about what she painted, why she painted it, and what she does not want Bhaktapur to lose.',
+          '[Name] is in grade [number] at [school] in Bhaktapur.'
+        ] }
+    ];
+    const THEMES = ['Narration', 'A voice from Then', 'A voice from Next'];
+    const q = (this.state.q || '').trim().toLowerCase();
+    const tf = this.state.themeFilter || 'all';
+    const list = STORIES.filter((s) => (tf === 'all' || s.theme === tf) && (!q || (s.title + ' ' + s.meta + ' ' + s.paras.join(' ')).toLowerCase().indexOf(q) !== -1));
+    const st = this.state.players || {};
+    const setP = (id, patch) => this.setState({ players: Object.assign({}, st, { [id]: Object.assign({}, st[id] || {}, patch) }) });
+    const SPEEDS = ['0.75×', '1×', '1.25×', '1.5×', '2×'];
+    const card = this.state.card || '';
+    pageVals = {
+      searchLabel: 'Search recordings and transcripts',
+      q: this.state.q || '',
+      setQ: (e) => this.setState({ q: e.target.value }),
+      themeFilter: tf,
+      themeOptions: [{ value: 'all', label: 'All voices' }].concat(THEMES.map((t) => ({ value: t, label: t }))),
+      setThemeFilter: (e) => this.setState({ themeFilter: e.target.value }),
+      clearFilters: () => this.setState({ q: '', themeFilter: 'all' }),
+      noResults: list.length === 0,
+      stories: list.map((s) => {
+        const p = st[s.id] || {};
+        const lang = p.lang || 'ne';
+        const speed = p.speed || '1×';
+        const playing = this.state.playingId === s.id;
+        return {
+          id: s.id, hid: s.id + '-h', meta: s.meta, title: s.title, length: s.length,
+          hasImg: !!s.img, noImg: !s.img, img: s.img || '', alt: s.alt || '', imgNote: s.imgNote || '',
+          playerLabel: 'Audio player: ' + s.title,
+          isNe: lang === 'ne', isEn: lang === 'en',
+          neBg: lang === 'ne' ? '#FFFFFF' : 'transparent', neFg: lang === 'ne' ? '#171717' : '#BABABA',
+          enBg: lang === 'en' ? '#FFFFFF' : 'transparent', enFg: lang === 'en' ? '#171717' : '#BABABA',
+          setNe: () => setP(s.id, { lang: 'ne' }),
+          setEn: () => setP(s.id, { lang: 'en' }),
+          playing: playing, notPlaying: !playing,
+          playLabel: (playing ? 'Pause ' : 'Play ') + s.title,
+          toggle: () => this.setState({ playingId: playing ? null : s.id }),
+          pendingNote: 'The ' + (lang === 'ne' ? 'Nepali' : 'English') + ' recording will be added here before 19 January. The transcript is below.',
+          speeds: SPEEDS.map((v) => ({ label: v, on: v === speed, bg: v === speed ? '#FFFFFF' : 'transparent', fg: v === speed ? '#171717' : '#BABABA', pick: () => setP(s.id, { speed: v }) })),
+          transcriptLabel: s.transcriptEn,
+          paras: s.paras
+        };
+      }),
+      card: card,
+      cardCount: card.length,
+      setCard: (e) => this.setState({ card: e.target.value }),
+      sent: !!this.state.sent,
+      notSent: !this.state.sent,
+      sendCard: (e) => { e.preventDefault(); if ((this.state.card || '').trim()) this.setState({ sent: true }); },
+      resetCard: () => this.setState({ sent: false, card: '' })
+    };
+
+    return Object.assign(pageVals, {
+      c: c,
+      visitColor: ACTIVE === 'visit' ? c.accentSm : 'var(--nav-fg)',
+      hdrClass: ACTIVE === 'home' ? 'hdr hdr-over' : 'hdr',
+      visitBg: ACTIVE === 'visit' ? c.activeBg : 'transparent',
+      navL: NAVL.map(mk),
+      navR: NAVR.map(mk),
+      isDark: dark,
+      isLight: !dark,
+      sunColor: dark ? 'var(--nav-fg)' : c.accentSm,
+      moonColor: dark ? c.accentSm : 'var(--nav-fg)',
+      setDark: () => this.setState({ theme: 'dark' }),
+      setLight: () => this.setState({ theme: 'light' }),
+      isEn: !ne,
+      isNe: ne,
+      enColor: ne ? c.muted : c.accentSm,
+      neColor: ne ? c.accentSm : c.muted,
+      setEn: () => this.setState({ lang: 'en' }),
+      setNe: () => this.setState({ lang: 'ne' }),
+      t: ne ? { title: 'हरेक इँटाको एउटा कथा छ', titleLang: 'ne' } : { title: 'Every Brick Tells a Story', titleLang: 'en' }
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exhibition panel: Every Brick Tells a Story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;family=Mukta:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"DM Sans","Mukta",system-ui,sans-serif}
+a{color:inherit}
+html{scroll-behavior:smooth}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E07A3C;outline-offset:3px}
+.serif{font-family:"Playfair Display","Noto Serif Devanagari",Georgia,serif}
+.news{font-family:"Newsreader","Playfair Display",Georgia,serif}
+.corm{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px 12px;min-height:44px;box-sizing:border-box;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:filter .18s ease}
+.btn:hover{filter:brightness(.88)}
+.nl{transition:color .18s ease;text-decoration:none}
+.nl:hover,.nl:focus-visible{color:var(--accent-sm) !important}
+.scrollx{overflow-x:auto;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+.hdr{--nav-fg:var(--text)}
+@supports (animation-timeline: scroll()){
+  .hdr-over{animation:hdrBg linear both;animation-timeline:scroll();animation-range:0px 240px}
+  .hero-under{margin-top:-101px}
+  @keyframes hdrBg{from{background-color:transparent;--nav-fg:#FFFFFF}to{background-color:var(--bg);--nav-fg:var(--text)}}
+}
+@media (max-width:1400px){.hdr-over{animation:none}.hero-under{margin-top:0}}
+.topbar{display:flex;align-items:stretch;justify-content:space-between;height:40px}
+.cell{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.tbtn{background:none;border:0;padding:0;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;font:inherit}
+.mainrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
+.nav-left{justify-self:start;display:flex;align-items:stretch;padding-left:clamp(16px,4vw,80px)}
+.mainrow .logo-cell{align-self:center}
+.nav-right{justify-self:end;display:flex;align-items:stretch}
+.visit{display:flex;align-items:center;justify-content:center;padding:0 clamp(24px,2vw,80px);height:59px;border-left:1px solid var(--stroke);font-size:16px;font-weight:700;letter-spacing:.16em;text-decoration:none}
+@media (max-width:1400px){
+  .mainrow{grid-template-columns:minmax(0,1fr) auto}
+  .logo-cell{grid-column:1;grid-row:1;justify-self:start;padding:0 16px}
+  .nav-right{grid-column:2;grid-row:1;justify-self:end}
+  .nav-right .navlinks{display:none}
+  .nav-left{grid-column:1 / -1;grid-row:2;justify-self:stretch;border-top:1px solid var(--stroke);padding:0 8px}
+  .nav-left .extra{display:flex !important}
+}
+@media (max-width:640px){.cell-wide{padding:0 12px !important;width:auto !important}}
+.foot-col{display:flex;flex-direction:column;gap:20px;padding:10px;font-size:16px;font-weight:700;line-height:28px}
+.foot-col a{text-decoration:none;transition:color .18s ease}
+.foot-col a:hover{color:var(--accent-sm)}
+.tool-in{font:inherit;font-size:16px;height:42px;border:1px solid var(--stroke);border-radius:0;background:transparent;color:var(--text);box-sizing:border-box}
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .reveal{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    .reveal-2{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 8% cover 32%}
+    .reveal-3{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 16% cover 38%}
+    .hero-img{animation:bdp-zoom linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    .hero-copy{animation:bdp-lift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  }
+}
+@keyframes bdp-rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+/* Subtle float: each content block drifts up a little faster than the page as it passes through view */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    :where(section > *:not(.bt-track, .ww-stick)){animation:bdp-float linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    #top > *,.ww > *,.ex > *,.bt-intro{animation:none}
+  }
+}
+@keyframes bdp-float{from{translate:0 28px}to{translate:0 -28px}}
+@keyframes bdp-zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes bdp-lift{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px)}}
+/* Panel detail */
+.xd-bar{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 80px;flex:0 0 auto}
+.xd-x{width:40px;height:40px;border-radius:50%;border:1px solid #4D4D4D;background:transparent;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;transition:color .18s ease}
+.xd-x:hover{color:#E07A3C}
+.xd-main{flex:1 1 auto;display:grid;grid-template-columns:120px minmax(0,1fr) 420px;gap:40px;align-items:center;padding:24px 80px;min-height:0}
+.xd-thumbs{display:flex;flex-direction:column;gap:10px}
+.xd-thumb{all:unset;cursor:pointer;display:block;width:120px;height:120px;position:relative;overflow:hidden;outline:2px solid transparent;outline-offset:2px;transition:outline-color .18s ease}
+.xd-thumb[aria-pressed="true"]{outline-color:#E07A3C}
+.xd-thumb:focus-visible{outline-color:#FFFFFF}
+.xd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.xd-thumb .xp-split img{width:50%}
+.xd-mount{background:#FFFBF4;padding:20px;box-shadow:0 27px 51px rgba(0,0,0,.36);max-width:100%}
+.xd-view{position:relative;aspect-ratio:4 / 3;max-height:calc(100vh - 260px);margin:0 auto;overflow:hidden;background:#211E1C}
+.xd-view > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.xd-then{filter:grayscale(1) sepia(.15)}
+.xd-tag{position:absolute;top:16px;background:#FFFBF4;color:#5C5C5C;font-size:16px;font-weight:500;padding:4px 12px;border-radius:6px;z-index:2}
+.xd-line{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#F4EDE1;pointer-events:none;z-index:2}
+.xd-knob{position:absolute;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:1.5px solid #F4EDE1;border-radius:50%;display:grid;place-items:center;color:#F4EDE1;pointer-events:none;z-index:2;background:rgba(0,0,0,.15)}
+.xd-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.xd-range:focus-visible + .xd-focus{outline:2px solid #E07A3C;outline-offset:4px}
+.xd-focus{position:absolute;inset:0;pointer-events:none}
+.xd-panel{background:#202020;padding:36px;display:flex;flex-direction:column;gap:18px;align-self:stretch;overflow:auto}
+.xd-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:24px clamp(16px,4.2vw,80px) 80px;border-top:1px solid var(--stroke);margin-top:24px}
+.xd-pn{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;max-width:34%}
+.xd-pn:hover .xd-pn-t{color:#E07A3C}
+.xd-pn:focus-visible{outline:2px solid #E07A3C;outline-offset:4px}
+.xd-pn-t{font-size:21px;line-height:29px;color:var(--text);transition:color .18s ease}
+@media (max-width:1100px){.xd-main{grid-template-columns:minmax(0,1fr);padding:16px 24px}.xd-thumbs{flex-direction:row;order:2}.xd-thumb{width:84px;height:84px}.xd-bar,.xd-foot{padding-left:24px;padding-right:24px}}
+.xp-split{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:#211E1C}
+.xp-split img{position:absolute;top:0;height:100%;width:50%;object-fit:cover}
+.xp-split img:first-child{left:0;filter:grayscale(1) sepia(.15)}
+.xp-split img:last-child{right:0}
+.xp-split:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#F4EDE1}
+.bc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;font-size:15px}
+.bc li{display:flex;align-items:center;color:var(--muted)}
+.bc li + li:before{content:"/";margin:0 10px;color:var(--stroke)}
+.bc a{color:var(--text);min-height:32px;display:inline-flex;align-items:center}
+.bc [aria-current]{color:var(--accent-sm);font-weight:500}
+.xd-page{background:var(--bg)}
+.xd-page > .xd-main{padding:24px clamp(16px,4.2vw,80px)}
+.xd-view{max-height:none}
+.xd-panel{gap:0;padding:0;overflow:hidden}
+.xd-panel > h1{flex:0 0 auto;padding:32px 32px 18px}
+.xd-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:0 32px 20px;scrollbar-width:thin;scrollbar-color:#4D4D4D transparent}
+.xd-actions{flex:0 0 auto;padding:16px 32px 28px;border-top:1px solid #333;background:#202020}
+@media (min-width:1101px){
+  .xd-page > .xd-main{grid-template-rows:auto;align-items:start}
+  .xd-page .xd-thumbs,.xd-page .xd-mount{align-self:start}
+  .xd-panel{contain:size;align-self:stretch}
+}
+.bc-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.bc-pn{display:flex;align-items:center;gap:8px}
+.bc-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--stroke);background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:color .18s ease}
+.bc-btn:hover{color:var(--accent-sm)}
+.bc-count{min-width:56px;text-align:center;font-size:15px;font-weight:700;color:var(--muted)}
+.xd-page{padding-bottom:68px}
+.xd-page .xd-view{aspect-ratio:3 / 2}
+
+/* QR code for this panel */
+.xq{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;padding-top:16px;border-top:.5px solid #4D4D4D}
+.xq-code{width:112px;height:112px;background:#FFFFFF}
+.xq-code img{width:100%;height:100%;display:block}
+.xq-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.xq-btn{font:inherit;font-size:12px;height:32px;padding:0 10px;border:.5px solid #4D4D4D;border-radius:4px;background:transparent;color:#FFFBF4;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:color .18s ease,border-color .18s ease}
+.xq-btn:hover{color:#E07A3C;border-color:#E07A3C}
+.qr-sheet{display:none}
+.qr-label{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4mm;padding:12mm 8mm;border:.3mm dashed #9A9A9A;break-inside:avoid;color:#171717;font-family:"DM Sans",Arial,sans-serif}
+.qr-label img{width:80mm;height:80mm;display:block;margin:1mm 0}
+.qr-k{font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:#5C5C5C}
+.qr-t{font-family:"Cormorant Garamond",Georgia,serif;font-size:24pt;font-weight:600;line-height:1.1}
+.qr-l{font-size:12pt;color:#333333}
+.qr-u{font-family:"DM Mono",monospace;font-size:10pt;color:#B45115;word-break:break-all}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#FFFFFF !important}
+  div:has(> .qr-sheet) > *:not(.qr-sheet){display:none !important}
+  div:has(> .qr-sheet){background:#FFFFFF !important}
+  .qr-sheet{display:block !important;max-width:120mm;margin:20mm auto 0}
+}
+
+/* Page loader: the logo's four bricks stack, then the page shows */
+.ld{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);color:var(--text);visibility:hidden;opacity:0;pointer-events:none}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld-stack{display:grid;grid-template-columns:62px 62px;grid-template-rows:31px 31px;gap:7px}
+.ld-b{display:block;box-sizing:border-box}
+.ld-b.f{background:currentColor}
+.ld-b.o{border:2px solid currentColor}
+.ld-word{line-height:1;text-align:center}
+.ld-word b{display:block;font-size:20px;font-weight:500;letter-spacing:.24em;padding-left:.24em}
+.ld-word span{display:block;margin-top:6px;font-size:10px;font-weight:500;letter-spacing:.06em}
+@media (prefers-reduced-motion: no-preference){
+  .ld{animation:ldOut 1.2s ease both}
+  .ld-b{animation:ldDrop .45s cubic-bezier(.25,1.5,.5,1) both}
+  .ld-b:nth-child(3){animation-delay:.05s}
+  .ld-b:nth-child(4){animation-delay:.2s}
+  .ld-b:nth-child(1){animation-delay:.35s}
+  .ld-b:nth-child(2){animation-delay:.5s}
+}
+@keyframes ldOut{0%,74%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ldDrop{0%{opacity:0;transform:translateY(-90px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ldWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="--bg: {{ c.bg }}; --bg2: {{ c.bg2 }}; --text: {{ c.text }}; --body: {{ c.body }}; --muted: {{ c.muted }}; --label: {{ c.label }}; --dim: {{ c.dim }}; --accent: {{ c.accent }}; --accent-sm: {{ c.accentSm }}; --accent-bar: #B45115; --stroke: {{ c.stroke }}; --btn-bg: {{ c.btnBg }}; --btn-fg: {{ c.btnFg }}; --line-filter: {{ c.lineFilter }}; --art-filter: {{ c.artFilter }}; width: 100%; background: var(--bg); color: var(--text); transition: background-color .25s ease, color .25s ease;">
+
+<!-- QR PRINT SHEET (shows only when printing) -->
+<div class="qr-sheet" aria-hidden="true">
+  <div class="qr-label">
+    <span class="qr-k">Every Brick Tells a Story · Panel {{ d.qrNum }}</span>
+    <strong class="qr-t">{{ d.title }}</strong>
+    <img src="{{ d.qrSrc }}" alt="">
+    <span class="qr-l">Scan to see this photograph and hear its story</span>
+    <span class="qr-u">{{ d.qrShort }}</span>
+  </div>
+</div>
+
+<!-- PAGE LOADER -->
+<div class="ld" aria-hidden="true">
+  <div class="ld-in">
+    <span class="ld-stack"><span class="ld-b f"></span><span class="ld-b o"></span><span class="ld-b o"></span><span class="ld-b f"></span></span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="{{ hdrClass }}" style="position: sticky; top: 0; z-index: 30; background: var(--bg);">
+  <div class="topbar">
+    <div class="cell cell-wide" role="group" aria-label="Theme" style="width: 227px; border-right: 1px solid var(--stroke);">
+      <button type="button" class="tbtn" onClick="{{ setLight }}" aria-pressed="{{ isLight }}" aria-label="Light theme" style="color: {{ sunColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+      <span aria-hidden="true" style="color: var(--muted);">|</span>
+      <button type="button" class="tbtn" onClick="{{ setDark }}" aria-pressed="{{ isDark }}" aria-label="Dark theme" style="color: {{ moonColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>
+      </button>
+    </div>
+    <div style="display: flex; align-items: stretch;">
+      <div class="cell cell-wide" role="group" aria-label="Language" style="border-left: 1px solid var(--stroke); width: 209px; box-sizing: border-box;">
+        <button type="button" class="tbtn" onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="width: auto; padding: 0 6px; font-size: 15px; font-weight: 700; color: {{ enColor }};">EN</button>
+        <span aria-hidden="true" style="color: var(--muted);">|</span>
+        <button type="button" class="tbtn" lang="ne" onClick="{{ setNe }}" aria-pressed="{{ isNe }}" style="width: auto; padding: 0 6px; font-family: Mukta, sans-serif; font-size: 16px; font-weight: 600; color: {{ neColor }};">नेपाली</button>
+      </div>
+    </div>
+  </div>
+  <div class="mainrow">
+    <nav aria-label="Main" class="nav-left scrollx">
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 0; white-space: nowrap;">
+        <sc-for list="{{ navL }}" as="n" hint-placeholder-count="5">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li class="extra" style="display: none;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+    </nav>
+    <a href="/" class="logo-cell" aria-label="Bhaktapur Development Project, home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--nav-fg); padding: 8px 0;">
+      <span aria-hidden="true" style="display: grid; grid-template-columns: 26px 26px; grid-template-rows: 13px 13px; column-gap: 3px; row-gap: 3px;">
+        <span style="background: currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="background: currentColor;"></span>
+      </span>
+      <span style="line-height: 1;">
+        <span style="display: block; font-size: 17px; font-weight: 500; letter-spacing: .2em; margin-right: -.2em;">BHAKTAPUR</span>
+        <span aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 9px; font-weight: 500; margin-top: 5px;"><span>D</span><span>E</span><span>V</span><span>E</span><span>L</span><span>O</span><span>P</span><span>M</span><span>E</span><span>N</span><span>T</span><span style="width: 4px;"></span><span>P</span><span>R</span><span>O</span><span>J</span><span>E</span><span>C</span><span>T</span></span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <ul class="navlinks scrollx" style="list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; gap: 0; white-space: nowrap; align-items: stretch;">
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+      <a href="/visit" class="visit nl" style="color: {{ visitColor }}; background: {{ visitBg }};">VISIT</a>
+    </div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<section style="background: var(--bg); padding: 28px clamp(16px, 4.2vw, 80px) 0;">
+  <div class="bc-row">
+  <nav aria-label="Breadcrumb">
+    <ol class="bc">
+      <li><a class="nl" href="/">Home</a></li>
+      <li><a class="nl" href="/exhibition">Exhibition</a></li>
+      <li><a class="nl" href="/exhibition#photographs">The photographs</a></li>
+      <li><span aria-current="page">{{ d.title }}</span></li>
+    </ol>
+  </nav>
+    <nav class="bc-pn" aria-label="Previous and next panel">
+      <button type="button" class="bc-btn" onClick="{{ d.prev }}" aria-label="{{ d.prevLabel }}" title="{{ d.prevTitle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Previous</button>
+      <span class="bc-count">{{ d.counter }}</span>
+      <button type="button" class="bc-btn" onClick="{{ d.next }}" aria-label="{{ d.nextLabel }}" title="{{ d.nextTitle }}">Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+    </nav>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 28px;">
+    <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--label);">Exhibition panel · {{ d.site }}</p>
+  </div>
+</section>
+
+<!-- PANEL -->
+<div class="xd-page">
+  <div class="xd-main">
+      <div class="xd-thumbs" role="group" aria-label="Views of this panel">
+        <button type="button" class="xd-thumb" onClick="{{ d.vNow }}" aria-pressed="{{ d.isNow }}" aria-label="Today, 2026"><img src="{{ d.now }}" alt=""></button>
+        <button type="button" class="xd-thumb" onClick="{{ d.vThen }}" aria-pressed="{{ d.isThen }}" aria-label="{{ d.thenLabel }}"><img src="{{ d.then }}" alt="" style="filter: grayscale(1) sepia(.15);"></button>
+      </div>
+      <div class="xd-mount">
+        <div class="xd-view">
+          <sc-if value="{{ d.isThen }}" hint-placeholder-val="{{ false }}">
+            <img class="xd-then" src="{{ d.then }}" alt="{{ d.altThen }}"><span class="xd-tag" style="left: 16px;">{{ d.year }}</span>
+          </sc-if>
+          <sc-if value="{{ d.isNow }}" hint-placeholder-val="{{ true }}">
+            <img src="{{ d.now }}" alt="{{ d.altNow }}"><span class="xd-tag" style="right: 16px;">2026</span>
+          </sc-if>
+        </div>
+      </div>
+      <div class="xd-panel">
+        <h1 id="xd-title" class="corm" style="margin: 0; font-size: 32px; font-weight: 400; line-height: 1.05; color: #FFFBF4;">{{ d.title }}</h1>
+        <div class="xd-scroll">
+        <div class="player" role="group" aria-label="Audio guide" style="background: #1D1D1D; border: 1px solid #4D4D4D; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 14px; color: #FFFBF4;">Audio guide</span>
+            <div role="group" aria-label="Recording language" style="display: flex; gap: 4px;">
+              <button type="button" onClick="{{ d.setNe }}" aria-pressed="{{ d.isNe }}" style="font: inherit; font-size: 12px; height: 32px; width: 62px; border: 0; border-radius: 4px; cursor: pointer; background: {{ d.neBg }}; color: {{ d.neFg }};">Nepali</button>
+              <button type="button" onClick="{{ d.setEn }}" aria-pressed="{{ d.isEn }}" style="font: inherit; font-size: 12px; height: 32px; width: 64px; border: 0; border-radius: 4px; cursor: pointer; background: {{ d.enBg }}; color: {{ d.enFg }};">English</button>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <button type="button" onClick="{{ d.toggle }}" aria-pressed="{{ d.playing }}" aria-label="{{ d.playLabel }}" style="width: 46px; height: 40px; border: 0; border-radius: 4px; background: #B45115; color: #FFFFFF; display: grid; place-items: center; cursor: pointer;">
+              <sc-if value="{{ d.notPlaying }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg></sc-if>
+              <sc-if value="{{ d.playing }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg></sc-if>
+            </button>
+            <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #BABABA;"><span>0:00</span><span>{{ d.length }}</span></div>
+              <div style="position: relative; height: 4px; background: #4D4D4D; border-radius: 2px;"><span style="position: absolute; left: 0; top: -2px; width: 8px; height: 8px; border-radius: 50%; background: #FFFBF4;"></span></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; color: #BABABA;">Speed</span>
+            <sc-for list="{{ d.speeds }}" as="v" hint-placeholder-count="5">
+              <button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="font: inherit; font-size: 12px; height: 28px; width: 44px; border: 0; border-radius: 4px; cursor: pointer; background: {{ v.bg }}; color: {{ v.fg }};">{{ v.label }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ d.playing }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12px; color: #E07A3C;">{{ d.pending }}</p></sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <p style="margin: 0; font-size: 12px; color: #989898;">Transcript</p>
+          <sc-for list="{{ d.paras }}" as="tp" hint-placeholder-count="2">
+            <p style="margin: 0 0 6px; font-size: 16px; font-weight: 500; line-height: 22px; color: #FFFFFF;">{{ tp }}</p>
+          </sc-for>
+        </div>
+        <dl style="margin: 0; padding-top: 16px; border-top: .5px solid #4D4D4D; display: grid; grid-template-columns: 52px 1fr; gap: 12px; font-size: 12px;">
+          <dt style="color: #989898;">Panel</dt><dd style="margin: 0; color: #FFFBF4;">{{ d.caption }}</dd>
+          <dt style="color: #989898;">Credit</dt><dd style="margin: 0; color: #FFFBF4;">{{ d.credit }}</dd>
+          <dt style="color: #989898;">Theme</dt><dd style="margin: 0; color: #FFFBF4;">{{ d.theme }}</dd>
+        </dl>
+        <div class="xq">
+          <div class="xq-code"><img src="{{ d.qrSrc }}" alt="{{ d.qrAlt }}"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <p style="margin: 0; font-size: 12px; color: #989898;">QR code for this panel</p>
+            <p style="margin: 0; font-size: 13px; line-height: 19px; color: #FFFBF4;">Scan to see this photograph and hear its story</p>
+            <p class="mono" style="margin: 0; font-size: 11px; color: #E07A3C; word-break: break-all;">{{ d.qrShort }}</p>
+            <div class="xq-acts">
+              <button type="button" class="xq-btn" onClick="{{ d.qrPng }}" aria-label="Download the QR code as PNG"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>PNG</button>
+              <button type="button" class="xq-btn" onClick="{{ d.qrSvg }}" aria-label="Download the QR code as SVG"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>SVG</button>
+              <button type="button" class="xq-btn" onClick="{{ d.qrPrint }}" aria-label="Print the QR code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"></path></svg>Print</button>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="xd-actions" style="display: flex; gap: 8px;">
+          <a href="/visit" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; background: #FFFBF4; color: #0D0D0D; font-size: 14px; text-decoration: none; border: 1px solid #4D4D4D;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>See on the map</a>
+          <button type="button" onClick="{{ d.share }}" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; background: transparent; color: #FFFBF4; font: inherit; font-size: 14px; border: .5px solid #4D4D4D; cursor: pointer;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>{{ d.shareLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- FOOTER -->
+<footer style="background: var(--bg); padding: 100px clamp(16px, 4vw, 80px) 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 40px;">
+    <ul aria-label="Partners" style="list-style: none; margin: 0; padding: 16px 0; width: 183px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 32px;">
+      <li style="width: 130px;"><img src="/images/1e98a0233822bbe7aa2359fe7c5b18ed.png" alt="Emblem of Nepal" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 175px;"><img src="/images/196e227ea9710dbe99be64c4cc30628c.png" alt="German Cooperation, implemented by GIZ" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 130px;"><img src="/images/7edbd2bc361c1e2ed9b09095361f0ef4.png" alt="Federal Ministry for Economic Cooperation and Development (BMZ)" style="width: 100%; height: auto; display: block;"></li>
+    </ul>
+    <nav aria-label="Quick links" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Quick Links</h2>
+      <a href="/">Home</a>
+      <a href="/project">Project</a>
+      <a href="/exhibition">Exhibition</a>
+      <a href="/then-and-now">Then &amp; Now</a>
+      <a href="/voices">Voices</a>
+    </nav>
+    <nav aria-label="Explore" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Explore</h2>
+      <a href="/timeline">Timeline</a>
+      <a href="/resources">Resources</a>
+      <a href="/partners">Partners</a>
+      <a href="/photo-archive">Photo archive</a>
+      <a href="/contact">Contact</a>
+      <a href="/visit">Visit</a>
+    </nav>
+    <nav aria-label="Others" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Others</h2>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#cookies">Cookies Policies</a>
+    </nav>
+  </div>
+  <img src="/images/4fd392dc9de33e1ed87fe1121cdbdf93.png" alt="" aria-hidden="true" style="display: block; width: 100%; max-width: 1760px; height: auto; margin: 40px auto 0; filter: var(--line-filter); opacity: .3;">
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":1350}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ lang: 'en', theme: null }, { idx: 0, view: 'now', pos: 50, aLang: 'en', speed: '1×', playId: null, shared: false });
+    try { const h = decodeURIComponent((window.location.hash || '').slice(1)); const i = ["pujari-math", "nag-pokhari", "old-town-lane", "ganesh-mandir", "sweta-bhairab", "shiva-temple", "godavari-math", "chikampha-math", "dattatreya-mandir", "ram-mandir", "bholachhen", "salang-ganesh"].indexOf(h); if (i >= 0) this.state.idx = i; } catch (e) {}
+
+  }
+  qrKit() {
+    if (this._qrKit) return this._qrKit;
+    // QR encoder (byte mode, error correction M, versions 1-10), written for this page
+    const QR = (function () {
+  const ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+  const BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; };
+  const rsDiv = (d) => { const r = new Array(d).fill(0); r[d - 1] = 1; let root = 1; for (let i = 0; i < d; i++) { for (let j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; };
+  const rsRem = (data, div) => { const r = div.map(() => 0); for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; };
+  const rawMods = (v) => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCap = (v) => Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v];
+  const alignPos = (v) => { if (v === 1) return []; const n = Math.floor(v / 7) + 2; const size = v * 4 + 17; const step = Math.floor((v * 8 + n * 3 + 5) / (n * 4 - 4)) * 2; const r = [6]; for (let p = size - 7; r.length < n; p -= step) r.splice(1, 0, p); return r; };
+  function encode(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let v = 1;
+    for (; v <= 10; v++) { const cb = v < 10 ? 8 : 16; if (4 + cb + bytes.length * 8 <= dataCap(v) * 8) break; }
+    if (v > 10) throw new Error('Text too long for QR');
+    const cap = dataCap(v) * 8;
+    const bits = [];
+    const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach((b) => put(b, 8));
+    put(0, Math.min(4, cap - bits.length));
+    put(0, (8 - bits.length % 8) % 8);
+    for (let pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    // Split into blocks, add error correction, interleave
+    const nb = BLK[v], el = ECC[v], raw = Math.floor(rawMods(v) / 8), nShort = nb - raw % nb, sLen = Math.floor(raw / nb);
+    const div = rsDiv(el); const blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const d = data.slice(k, k + sLen - el + (i < nShort ? 0 : 1)); k += d.length; const e = rsRem(d, div); if (i < nShort) d.push(0); blocks.push(d.concat(e)); }
+    const cw = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== sLen - el || j >= nShort) cw.push(b[i]); });
+    // Function patterns
+    const size = v * 4 + 17;
+    const m = Array.from({ length: size }, () => new Array(size).fill(false));
+    const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+    const set = (x, y, d) => { m[y][x] = d; fn[y][x] = true; };
+    for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([x, y]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && xx < size && yy >= 0 && yy < size) { const dist = Math.max(Math.abs(dx), Math.abs(dy)); set(xx, yy, dist !== 2 && dist !== 4); } } });
+    const ap = alignPos(v), na = ap.length;
+    for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(ap[i] + dx, ap[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+    const drawFormat = (mask) => {
+      const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = ((d << 10) | r) ^ 0x5412; const g = (i) => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) set(8, i, g(i));
+      set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+      for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, g(i));
+      for (let i = 8; i < 15; i++) set(8, size - 15 + i, g(i));
+      set(8, size - 8, true);
+    };
+    drawFormat(0);
+    if (v >= 7) { let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (v << 12) | r; for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) === 1; const a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, bit); set(c, a, bit); } }
+    // Data placement
+    let i = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!fn[y][x] && i < cw.length * 8) { m[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+      }
+    }
+    const MASKS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const applyMask = (k) => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && MASKS[k](x, y)) m[y][x] = !m[y][x]; };
+    const penalty = () => {
+      let p = 0, dark = 0;
+      for (let a = 0; a < size; a++) {
+        let rr = 1, rc = 1;
+        for (let b = 1; b < size; b++) {
+          if (m[a][b] === m[a][b - 1]) { rr++; if (rr === 5) p += 3; else if (rr > 5) p++; } else rr = 1;
+          if (m[b][a] === m[b - 1][a]) { rc++; if (rc === 5) p += 3; else if (rc > 5) p++; } else rc = 1;
+        }
+      }
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = m[y][x]; if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1]) p += 3; }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (m[y][x]) dark++;
+      p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+      return p;
+    };
+    let best = 0, bestP = Infinity;
+    for (let k = 0; k < 8; k++) { applyMask(k); drawFormat(k); const p = penalty(); if (p < bestP) { bestP = p; best = k; } applyMask(k); }
+    applyMask(best); drawFormat(best);
+    return m;
+  }
+  // SVG markup, dark modules on white, with a four-module quiet zone
+  function svg(text, px) {
+    const m = encode(text), n = m.length, q = 4, s = n + q * 2;
+    let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) d += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + ' ' + s + '" width="' + (px || s * 8) + '" height="' + (px || s * 8) + '" shape-rendering="crispEdges"><rect width="' + s + '" height="' + s + '" fill="#FFFFFF"/><path d="' + d + '" fill="#000000"/></svg>';
+  }
+  return { encode, svg };
+})();
+    // Placeholder domain until the site's own domain is registered: change it here and every code follows
+    const SITE = 'bhaktapurdevelopmentproject.org';
+    const cache = {};
+    const kit = {
+      url: (slug) => 'https://' + SITE + '/exhibition/' + slug,
+      short: (slug) => SITE + '/exhibition/' + slug,
+      src: (text) => cache[text] || (cache[text] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(QR.svg(text))),
+      save: (blob, name) => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); } catch (e) {} },
+      svgFile: (text, name) => kit.save(new Blob([QR.svg(text, 1024)], { type: 'image/svg+xml' }), name + '.svg'),
+      pngFile: (text, name, lines) => {
+        try {
+          const m = QR.encode(text), n = m.length, q = 4, mod = Math.floor(960 / (n + q * 2)), qs = mod * (n + q * 2);
+          const W = qs + 120, H = qs + 120 + 220;
+          const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+          const g = cv.getContext('2d');
+          g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+          g.fillStyle = '#000000';
+          for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) g.fillRect(60 + (x + q) * mod, 60 + (y + q) * mod, mod, mod);
+          g.textAlign = 'center';
+          g.fillStyle = '#171717'; g.font = '600 46px "Cormorant Garamond", Georgia, serif'; g.fillText(lines[0], W / 2, 60 + qs + 40);
+          g.fillStyle = '#5C5C5C'; g.font = '500 28px "DM Sans", Arial, sans-serif'; g.fillText(lines[1], W / 2, 60 + qs + 95);
+          g.fillStyle = '#B45115'; g.font = '500 26px "DM Mono", monospace'; g.fillText(lines[2], W / 2, 60 + qs + 145);
+          cv.toBlob((b) => { if (b) kit.save(b, name + '.png'); }, 'image/png');
+        } catch (e) {}
+      },
+      print: () => setTimeout(() => { try { window.print(); } catch (e) {} }, 150)
+    };
+    this._qrKit = kit;
+    return kit;
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const dark = theme === 'dark';
+    const c = dark ? {
+      bg: '#000000', bg2: '#111111', text: '#FFFFFF', body: '#FFFFFF', muted: '#BABABA', label: '#8C8C8C', dim: '#8C8C8C',
+      accent: '#B45115', accentSm: '#E07A3C', stroke: '#4D4D4D', btnBg: '#FFFFFF', btnFg: '#171717',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'none', artFilter: 'none', activeBg: '#1E1E1E'
+    } : {
+      bg: '#FFFFFF', bg2: '#F5F3F0', text: '#171717', body: '#333333', muted: '#5C5C5C', label: '#6B6B6B', dim: '#767676',
+      accent: '#B45115', accentSm: '#A9480F', stroke: '#CFCFCF', btnBg: '#171717', btnFg: '#FFFFFF',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'invert(1)', artFilter: 'brightness(.45) saturate(1.4)', activeBg: '#F3EDE6'
+    };
+    const lang = this.state.lang;
+    const ne = lang === 'ne';
+    const NAVL = [
+      { id: 'home', en: 'Home', ne: 'गृहपृष्ठ', href: '/' },
+      { id: 'project', en: 'Project', ne: 'परियोजना', href: '/project' },
+      { id: 'exhibition', en: 'Exhibition', ne: 'प्रदर्शनी', href: '/exhibition' },
+      { id: 'thennow', en: 'Then & Now', ne: 'तब र अहिले', href: '/then-and-now' },
+      { id: 'voices', en: 'Voices', ne: 'आवाजहरू', href: '/voices' }
+    ];
+    const NAVR = [
+      { id: 'timeline', en: 'Timeline', ne: 'समयरेखा', href: '/timeline' },
+      { id: 'resources', en: 'Resources', ne: 'स्रोत सामग्री', href: '/resources' },
+      { id: 'partners', en: 'Partners', ne: 'साझेदार', href: '/partners' },
+      { id: 'archive', en: 'Photo Archive', ne: 'फोटो अभिलेख', href: '/photo-archive' },
+      { id: 'contact', en: 'Contact', ne: 'सम्पर्क', href: '/contact' }
+    ];
+    const ACTIVE = 'exhibition';
+    const mk = (n) => ({ label: ne ? n.ne : n.en, href: n.href, current: n.id === ACTIVE ? 'page' : 'false', color: n.id === ACTIVE ? c.accentSm : 'var(--nav-fg)', weight: n.id === ACTIVE ? 700 : 500, bg: n.id === ACTIVE ? c.activeBg : 'transparent', outline: n.id === ACTIVE ? c.stroke : 'transparent' });
+    let pageVals = {};
+    const PANELS = [
+      ['pujari-math', 'A window, a wedding, a beginning', '1971', 'fcc28a865d12cd3d74406ed7f18dd34d', 'c352cd3eca7761f086d1b122be1589d7', 'Pujari Math, Dattatreya Square, 1971. The first building.', ['In 1970 the German Government paid to repair this fifteenth-century priests’ house as a wedding gift for Crown Prince Birendra. German architects worked on it through 1971 and 1972.', 'Today it holds the Woodcarving Museum and the Peacock Window, and the building is used daily.'], 'Heritage & monuments', 'Pujari Math'],
+      ['nag-pokhari', 'The Pond That Came Back', '1970s', 'f9e8d345ddbd04e9f24f685f6ed33ed3', '8dc85f4b7c54bc34e116a3953734a19b', 'Nag Pokhari, 1970s. A pond with four shrines around it.', ['In the archive photograph the pond is almost dry, its steps broken and scattered. Only the stone serpent stands where it always stood, rising from the silt.', 'The project cleared the pond and rebuilt its ghats, then restored the Saraswati and Shiva temples and the Sweta Bhairab shrine beside it. Today the water holds the reflection of the city again.'], 'Ponds & squares', 'Nag Pokhari'],
+      ['old-town-lane', 'Under your feet', '1970s', '0e24c04c8d324110e90975b401feee82', 'e98d7af1472d2de2d280437e986f0216', 'Old town lane, 1970s. The drains went in before the paving.', ['Water and sewer pipes were laid first. Then streets, squares and courtyards were paved again with bricks made in Bhaktapur.', 'Same lane, same drain line, fifty years of maintenance.'], 'Streets & water', 'an old town lane'],
+      ['ganesh-mandir', 'Measured before it was mended', '1970s', '44c392e4b8f4d3c099177213aeeb4d5e', '05694bbd9be2901ed7e46a593120e62f', 'Ganesh Mandir, Bholachhen, 1970s. Measured and drawn by hand first.', ['A shikhara-style temple of shaped terracotta brick. The project team measured and drew it before any work began.', 'Masons then rebuilt the damaged brickwork and carving.'], 'Temples & shrines', 'Ganesh Mandir'],
+      ['sweta-bhairab', 'The cupola that stayed', '1970s', '940e6b9af516ae0c0e994079270cd2bc', 'af21331f56594d70210ce30f9d7080c0', 'Sweta Bhairab, Nag Pokhari, 1970s. The brick cupola was kept.', ['Damaged bricks were replaced and the decorative work made again, while the brick cupola that gives the shrine its character was kept.'], 'Temples & shrines', 'Sweta Bhairab'],
+      ['shiva-temple', 'Rebuilt from its own stones', '1970s', '5b37f620cf54365ef4422c581ddb3a55', 'b479ae2c5c0caad7f6e216f75ea7f20a', 'Shiva Temple, Nag Pokhari, 1970s. Rebuilt from its own stones.', ['The temple was taken apart and put back together piece by piece, reusing its original carved stone and terracotta. The method is called anastylosis.'], 'Temples & shrines', 'the Shiva Temple'],
+      ['godavari-math', 'A priests’ house, still in use', '1970s', '0783a5b8a970c71c5b4c8cd6bebb3f8c', 'c2471174e6d89a82f864d2f7d0234218', 'Godavari Math, Dattatreya Square, 1970s.', ['One of the maths, or priests’ houses, around Dattatreya Square. Its structure and carved windows were repaired so that it could stay in use.'], 'Heritage & monuments', 'Godavari Math'],
+      ['chikampha-math', 'Scaffolding up', '1970s', 'ef3ffdf42240277e2518c6d813319721', '4bfb079c01d9cf769b2bd2bd4d455116', 'Chikampha Math, Dattatreya Square, 1970s. Scaffolding up, work under way.', ['Chikampha Math kept its traditional design and was fitted out for a new use. Today it houses a museum of brass and bronze work.'], 'Heritage & monuments', 'Chikampha Math'],
+      ['dattatreya-mandir', 'Still in daily worship', '1970s', 'cd104d282c12977b70c76bb3daef2449', '16cb2a59134d9f998432c126eac437f8', 'Dattatreya Mandir, Dattatreya Square, 1970s. Still in daily worship.', ['One of Bhaktapur’s best known temples. The work cared for its sacred art and made the building better able to stand the weather, so that worship could carry on.'], 'Temples & shrines', 'Dattatreya Mandir'],
+      ['ram-mandir', 'One roof then, two now', '1970s', '8a27bdcd7fcd9a67cb735fb35b504d9c', 'bcc7faa3f0958e37454270b027c0d2fd', 'Ram Mandir, 1970s. One roof then, two now.', ['Before the work the Ram Mandir had a single roof. Digging uncovered carved lion heads, cornice bricks and a timber serpent, which were built back into a two-tiered temple following its original design.'], 'Temples & shrines', 'Ram Mandir'],
+      ['bholachhen', 'The same houses, the same water', '1970s', 'c31f4c4fdb4feb101810e2949437dc0c', 'd28e7803b2e701b4f28eabb0726d4424', 'Bholachhen pond, 1970s. The same houses, the same water.', ['Buildings around Bholachhen, among them Mahakali Dyochhen, were repaired with their carved window frames and brickwork intact, and stayed in everyday use by the neighbourhood.'], 'Ponds & squares', 'Bholachhen pond'],
+      ['salang-ganesh', 'A shrine and its pond', '1970s', '992479d9b80eba877ff9c3a776eb9ee1', '72efb2fb20ef4ed5973e3d57a858a20a', 'Salang Ganesh and its pond, 1970s.', ['The Salang Ganesh shrine and its sacred pond were repaired for ritual and community life, with better water management around the pond.'], 'Ponds & squares', 'Salang Ganesh']
+    ].map((r) => ({ slug: r[0], title: r[1], year: r[2], then: '/images/' + r[3] + '.jpg', now: '/images/' + r[4] + '.jpg', caption: r[5], paras: r[6], theme: r[7], site: r[8] }));
+    const NP = PANELS.length;
+    const di = typeof this.state.idx === 'number' ? this.state.idx : 0;
+    const dp = PANELS[di];
+    const aLang = this.state.aLang || 'en';
+    const speed = this.state.speed || '1×';
+    const playId = this.state.playId || null;
+    const view = this.state.view || 'now';
+    const goPanel = (i) => { const n = (i + NP) % NP; try { history.replaceState(null, '', '#' + PANELS[n].slug); } catch (e) {} this.setState({ idx: n, view: 'now', pos: 50, shared: false, playId: null }); };
+    const kit = this.qrKit();
+    pageVals = {
+      d: dp ? (() => {
+        const pl = playId === dp.slug;
+        const pos = typeof this.state.pos === 'number' ? this.state.pos : 50;
+        return {
+          counter: (di + 1) + ' / ' + NP, site: dp.site, title: dp.title, caption: dp.caption, theme: dp.theme, year: dp.year, then: dp.then, now: dp.now,
+          altThen: 'Archive photograph of ' + dp.site + ', ' + dp.year, altNow: dp.site + ' today, 2026', thenLabel: 'Archive photograph, ' + dp.year,
+          credit: 'Bhaktapur Development Project archive / photograph 2026', paras: dp.paras, length: '1:00',
+          isCompare: view === 'compare', isThen: view === 'then', isNow: view === 'now',
+          vCompare: () => this.setState({ view: 'compare' }), vThen: () => this.setState({ view: 'then' }), vNow: () => this.setState({ view: 'now' }),
+          pos: pos, setPos: (e) => this.setState({ pos: Number(e.target.value) }),
+          isNe: aLang === 'ne', isEn: aLang === 'en',
+          neBg: aLang === 'ne' ? '#FFFBF4' : 'transparent', neFg: aLang === 'ne' ? '#0D0D0D' : '#BABABA',
+          enBg: aLang === 'en' ? '#FFFBF4' : 'transparent', enFg: aLang === 'en' ? '#0D0D0D' : '#BABABA',
+          setNe: () => this.setState({ aLang: 'ne' }), setEn: () => this.setState({ aLang: 'en' }),
+          playing: pl, notPlaying: !pl, playLabel: (pl ? 'Pause' : 'Play') + ' the audio guide',
+          toggle: () => this.setState({ playId: pl ? null : dp.slug }),
+          pending: 'The ' + (aLang === 'ne' ? 'Nepali' : 'English') + ' recording for this panel will be added before 19 January. The transcript is below.',
+          speeds: ['0.75×', '1×', '1.25×', '1.5×', '2×'].map((v) => ({ label: v, on: v === speed, bg: v === speed ? '#FFFBF4' : 'transparent', fg: v === speed ? '#0D0D0D' : '#BABABA', pick: () => this.setState({ speed: v }) })),
+          shareLabel: this.state.shared ? 'Link copied' : 'Share',
+          share: () => { try { if (navigator.clipboard) navigator.clipboard.writeText(dp.title + ': ' + dp.caption).catch(() => {}); } catch (err) {} this.setState({ shared: true }); },
+          prevTitle: PANELS[(di - 1 + NP) % NP].title, nextTitle: PANELS[(di + 1) % NP].title,
+          prevLabel: 'Previous panel: ' + PANELS[(di - 1 + NP) % NP].title, nextLabel: 'Next panel: ' + PANELS[(di + 1) % NP].title,
+          prev: () => goPanel(di - 1), next: () => goPanel(di + 1),
+          qrNum: String(di + 1).padStart(2, '0'), qrSrc: kit.src(kit.url(dp.slug)), qrShort: kit.short(dp.slug),
+          qrAlt: 'QR code for panel ' + (di + 1) + ', ' + dp.title + '. It opens ' + kit.short(dp.slug),
+          qrPng: () => kit.pngFile(kit.url(dp.slug), 'qr-panel-' + String(di + 1).padStart(2, '0') + '-' + dp.slug, [dp.title, 'Scan to see this photograph and hear its story', kit.short(dp.slug)]),
+          qrSvg: () => kit.svgFile(kit.url(dp.slug), 'qr-panel-' + String(di + 1).padStart(2, '0') + '-' + dp.slug),
+          qrPrint: () => kit.print()
+        };
+      })() : {},
+    };
+
+    return Object.assign(pageVals, {
+      c: c,
+      visitColor: ACTIVE === 'visit' ? c.accentSm : 'var(--nav-fg)',
+      hdrClass: ACTIVE === 'home' ? 'hdr hdr-over' : 'hdr',
+      visitBg: ACTIVE === 'visit' ? c.activeBg : 'transparent',
+      navL: NAVL.map(mk),
+      navR: NAVR.map(mk),
+      isDark: dark,
+      isLight: !dark,
+      sunColor: dark ? 'var(--nav-fg)' : c.accentSm,
+      moonColor: dark ? c.accentSm : 'var(--nav-fg)',
+      setDark: () => this.setState({ theme: 'dark' }),
+      setLight: () => this.setState({ theme: 'light' }),
+      isEn: !ne,
+      isNe: ne,
+      enColor: ne ? c.muted : c.accentSm,
+      neColor: ne ? c.accentSm : c.muted,
+      setEn: () => this.setState({ lang: 'en' }),
+      setNe: () => this.setState({ lang: 'ne' }),
+      t: ne ? { title: 'हरेक इँटाको एउटा कथा छ', titleLang: 'ne' } : { title: 'Every Brick Tells a Story', titleLang: 'en' }
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact: Every Brick Tells a Story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;family=Mukta:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"DM Sans","Mukta",system-ui,sans-serif}
+a{color:inherit}
+html{scroll-behavior:smooth}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E07A3C;outline-offset:3px}
+.serif{font-family:"Playfair Display","Noto Serif Devanagari",Georgia,serif}
+.news{font-family:"Newsreader","Playfair Display",Georgia,serif}
+.corm{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px 12px;min-height:44px;box-sizing:border-box;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:filter .18s ease}
+.btn:hover{filter:brightness(.88)}
+.nl{transition:color .18s ease;text-decoration:none}
+.nl:hover,.nl:focus-visible{color:var(--accent-sm) !important}
+.scrollx{overflow-x:auto;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+.hdr{--nav-fg:var(--text)}
+@supports (animation-timeline: scroll()){
+  .hdr-over{animation:hdrBg linear both;animation-timeline:scroll();animation-range:0px 240px}
+  .hero-under{margin-top:-101px}
+  @keyframes hdrBg{from{background-color:transparent;--nav-fg:#FFFFFF}to{background-color:var(--bg);--nav-fg:var(--text)}}
+}
+@media (max-width:1400px){.hdr-over{animation:none}.hero-under{margin-top:0}}
+.topbar{display:flex;align-items:stretch;justify-content:space-between;height:40px}
+.cell{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.tbtn{background:none;border:0;padding:0;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;font:inherit}
+.mainrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
+.nav-left{justify-self:start;display:flex;align-items:stretch;padding-left:clamp(16px,4vw,80px)}
+.mainrow .logo-cell{align-self:center}
+.nav-right{justify-self:end;display:flex;align-items:stretch}
+.visit{display:flex;align-items:center;justify-content:center;padding:0 clamp(24px,2vw,80px);height:59px;border-left:1px solid var(--stroke);font-size:16px;font-weight:700;letter-spacing:.16em;text-decoration:none}
+@media (max-width:1400px){
+  .mainrow{grid-template-columns:minmax(0,1fr) auto}
+  .logo-cell{grid-column:1;grid-row:1;justify-self:start;padding:0 16px}
+  .nav-right{grid-column:2;grid-row:1;justify-self:end}
+  .nav-right .navlinks{display:none}
+  .nav-left{grid-column:1 / -1;grid-row:2;justify-self:stretch;border-top:1px solid var(--stroke);padding:0 8px}
+  .nav-left .extra{display:flex !important}
+}
+@media (max-width:640px){.cell-wide{padding:0 12px !important;width:auto !important}}
+.foot-col{display:flex;flex-direction:column;gap:20px;padding:10px;font-size:16px;font-weight:700;line-height:28px}
+.foot-col a{text-decoration:none;transition:color .18s ease}
+.foot-col a:hover{color:var(--accent-sm)}
+.tool-in{font:inherit;font-size:16px;height:42px;border:1px solid var(--stroke);border-radius:0;background:transparent;color:var(--text);box-sizing:border-box}
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .reveal{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    .reveal-2{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 8% cover 32%}
+    .reveal-3{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 16% cover 38%}
+    .hero-img{animation:bdp-zoom linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    .hero-copy{animation:bdp-lift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  }
+}
+@keyframes bdp-rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+/* Subtle float: each content block drifts up a little faster than the page as it passes through view */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    :where(section > *:not(.bt-track, .ww-stick)){animation:bdp-float linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    #top > *,.ww > *,.ex > *,.bt-intro{animation:none}
+  }
+}
+@keyframes bdp-float{from{translate:0 28px}to{translate:0 -28px}}
+@keyframes bdp-zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes bdp-lift{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px)}}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 24px}
+@media (max-width:760px){.ct-grid{grid-template-columns:minmax(0,1fr)}}
+.ct-field{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ct-field.full{grid-column:1 / -1}
+.ct-label{font-size:18px;font-weight:500;letter-spacing:.02em;color:var(--text)}
+.ct-in{font:inherit;font-size:17px;letter-spacing:.02em;width:100%;box-sizing:border-box;height:64px;padding:0 20px;border:1px solid var(--stroke);border-radius:0;background:transparent;color:var(--text);transition:border-color .18s ease}
+.ct-in::placeholder{color:var(--muted)}
+.ct-in:focus{outline:none;border-color:var(--accent-sm)}
+textarea.ct-in{height:200px;padding:18px 20px;line-height:26px;resize:vertical}
+.ct-err{margin:0;font-size:14px;color:var(--accent-sm)}
+.ct-send{display:inline-flex;align-items:center;gap:22px;height:64px;padding:0 32px;border:0;background:#B45115;color:#FFFFFF;font:inherit;font-size:19px;font-weight:500;letter-spacing:.03em;cursor:pointer;transition:color .18s ease}
+.ct-send:hover{color:#171717}
+
+/* Page loader: the logo's four bricks stack, then the page shows */
+.ld{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);color:var(--text);visibility:hidden;opacity:0;pointer-events:none}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld-stack{display:grid;grid-template-columns:62px 62px;grid-template-rows:31px 31px;gap:7px}
+.ld-b{display:block;box-sizing:border-box}
+.ld-b.f{background:currentColor}
+.ld-b.o{border:2px solid currentColor}
+.ld-word{line-height:1;text-align:center}
+.ld-word b{display:block;font-size:20px;font-weight:500;letter-spacing:.24em;padding-left:.24em}
+.ld-word span{display:block;margin-top:6px;font-size:10px;font-weight:500;letter-spacing:.06em}
+@media (prefers-reduced-motion: no-preference){
+  .ld{animation:ldOut 1.2s ease both}
+  .ld-b{animation:ldDrop .45s cubic-bezier(.25,1.5,.5,1) both}
+  .ld-b:nth-child(3){animation-delay:.05s}
+  .ld-b:nth-child(4){animation-delay:.2s}
+  .ld-b:nth-child(1){animation-delay:.35s}
+  .ld-b:nth-child(2){animation-delay:.5s}
+}
+@keyframes ldOut{0%,74%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ldDrop{0%{opacity:0;transform:translateY(-90px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ldWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="--bg: {{ c.bg }}; --bg2: {{ c.bg2 }}; --text: {{ c.text }}; --body: {{ c.body }}; --muted: {{ c.muted }}; --label: {{ c.label }}; --dim: {{ c.dim }}; --accent: {{ c.accent }}; --accent-sm: {{ c.accentSm }}; --accent-bar: #B45115; --stroke: {{ c.stroke }}; --btn-bg: {{ c.btnBg }}; --btn-fg: {{ c.btnFg }}; --line-filter: {{ c.lineFilter }}; --art-filter: {{ c.artFilter }}; width: 100%; background: var(--bg); color: var(--text); transition: background-color .25s ease, color .25s ease;">
+
+<!-- PAGE LOADER -->
+<div class="ld" aria-hidden="true">
+  <div class="ld-in">
+    <span class="ld-stack"><span class="ld-b f"></span><span class="ld-b o"></span><span class="ld-b o"></span><span class="ld-b f"></span></span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="{{ hdrClass }}" style="position: sticky; top: 0; z-index: 30; background: var(--bg);">
+  <div class="topbar">
+    <div class="cell cell-wide" role="group" aria-label="Theme" style="width: 227px; border-right: 1px solid var(--stroke);">
+      <button type="button" class="tbtn" onClick="{{ setLight }}" aria-pressed="{{ isLight }}" aria-label="Light theme" style="color: {{ sunColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+      <span aria-hidden="true" style="color: var(--muted);">|</span>
+      <button type="button" class="tbtn" onClick="{{ setDark }}" aria-pressed="{{ isDark }}" aria-label="Dark theme" style="color: {{ moonColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>
+      </button>
+    </div>
+    <div style="display: flex; align-items: stretch;">
+      <div class="cell cell-wide" role="group" aria-label="Language" style="border-left: 1px solid var(--stroke); width: 209px; box-sizing: border-box;">
+        <button type="button" class="tbtn" onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="width: auto; padding: 0 6px; font-size: 15px; font-weight: 700; color: {{ enColor }};">EN</button>
+        <span aria-hidden="true" style="color: var(--muted);">|</span>
+        <button type="button" class="tbtn" lang="ne" onClick="{{ setNe }}" aria-pressed="{{ isNe }}" style="width: auto; padding: 0 6px; font-family: Mukta, sans-serif; font-size: 16px; font-weight: 600; color: {{ neColor }};">नेपाली</button>
+      </div>
+    </div>
+  </div>
+  <div class="mainrow">
+    <nav aria-label="Main" class="nav-left scrollx">
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 0; white-space: nowrap;">
+        <sc-for list="{{ navL }}" as="n" hint-placeholder-count="5">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li class="extra" style="display: none;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+    </nav>
+    <a href="/" class="logo-cell" aria-label="Bhaktapur Development Project, home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--nav-fg); padding: 8px 0;">
+      <span aria-hidden="true" style="display: grid; grid-template-columns: 26px 26px; grid-template-rows: 13px 13px; column-gap: 3px; row-gap: 3px;">
+        <span style="background: currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="background: currentColor;"></span>
+      </span>
+      <span style="line-height: 1;">
+        <span style="display: block; font-size: 17px; font-weight: 500; letter-spacing: .2em; margin-right: -.2em;">BHAKTAPUR</span>
+        <span aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 9px; font-weight: 500; margin-top: 5px;"><span>D</span><span>E</span><span>V</span><span>E</span><span>L</span><span>O</span><span>P</span><span>M</span><span>E</span><span>N</span><span>T</span><span style="width: 4px;"></span><span>P</span><span>R</span><span>O</span><span>J</span><span>E</span><span>C</span><span>T</span></span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <ul class="navlinks scrollx" style="list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; gap: 0; white-space: nowrap; align-items: stretch;">
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+      <a href="/visit" class="visit nl" style="color: {{ visitColor }}; background: {{ visitBg }};">VISIT</a>
+    </div>
+  </div>
+</header>
+
+<section style="background: var(--bg); padding: 100px clamp(16px, 4.2vw, 80px) 40px;">
+  <p style="margin: 0 0 16px; font-size: 18px; font-style: italic; font-weight: 500; text-transform: uppercase; color: var(--muted);">Enquiries · Research · Shared memories</p>
+  <h1 class="serif" style="margin: 0; font-size: clamp(48px, 4.4vw, 64px); font-weight: 700; line-height: 1.1;">Contact</h1>
+  <p style="margin: 20px 0 0; max-width: 48rem; font-size: 22px; font-weight: 500; line-height: 32px; color: var(--muted);">Get in touch about the exhibition, explore the archive, or share your own connection to Bhaktapur.</p>
+</section>
+
+<section aria-labelledby="ct-h" style="background: var(--bg); padding: 60px clamp(16px, 4.2vw, 80px) 120px;">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 36px;">
+    <h2 id="ct-h" class="serif" style="margin: 0; font-size: 36px; font-weight: 600;">Send a message</h2>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <span style="font-size: 15px; color: var(--muted);">* Required fields</span>
+    </sc-if>
+  </div>
+  <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+    <form onSubmit="{{ submit }}" novalidate>
+      <div class="ct-grid">
+        <div class="ct-field">
+          <label class="ct-label" for="ct-name">Your name *</label>
+          <input id="ct-name" class="ct-in" type="text" autocomplete="name" placeholder="Full name" value="{{ name }}" onInput="{{ setName }}" onChange="{{ setName }}" aria-required="true" aria-invalid="{{ nameInvalid }}" aria-describedby="ct-name-err">
+          <sc-if value="{{ showNameErr }}" hint-placeholder-val="{{ false }}"><p id="ct-name-err" class="ct-err">Please enter your name.</p></sc-if>
+        </div>
+        <div class="ct-field">
+          <label class="ct-label" for="ct-email">Email address *</label>
+          <input id="ct-email" class="ct-in" type="email" autocomplete="email" placeholder="you@example.com" value="{{ email }}" onInput="{{ setEmail }}" onChange="{{ setEmail }}" aria-required="true" aria-invalid="{{ emailInvalid }}" aria-describedby="ct-email-err">
+          <sc-if value="{{ showEmailErr }}" hint-placeholder-val="{{ false }}"><p id="ct-email-err" class="ct-err">Please enter an email address like name@example.com.</p></sc-if>
+        </div>
+        <div class="ct-field full">
+          <label class="ct-label" for="ct-org">Organisation (optional)</label>
+          <input id="ct-org" class="ct-in" type="text" autocomplete="organization" placeholder="Organisation or institution" value="{{ org }}" onInput="{{ setOrg }}" onChange="{{ setOrg }}">
+        </div>
+        <div class="ct-field full">
+          <label class="ct-label" for="ct-msg">Your message</label>
+          <textarea id="ct-msg" class="ct-in" rows="6" placeholder="Tell us a little more about your enquiry…" value="{{ msg }}" onInput="{{ setMsg }}" onChange="{{ setMsg }}"></textarea>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 32px;">
+        <p style="margin: 0; font-size: 16px; color: var(--body);">Please don’t include sensitive personal information.</p>
+        <button type="submit" class="ct-send">Send message <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+      </div>
+    </form>
+  </sc-if>
+  <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="border: 1px solid var(--stroke); padding: 48px 40px; max-width: 760px;">
+      <p class="serif" style="margin: 0; font-size: 30px; font-weight: 600;">Thank you, {{ firstName }}</p>
+      <p style="margin: 12px 0 28px; font-size: 18px; font-weight: 500; line-height: 28px; color: var(--muted);">Your message has been sent. We’ll reply to {{ email }}.</p>
+      <button type="button" class="btn" onClick="{{ reset }}" style="background: var(--btn-bg); color: var(--btn-fg);">Send another message</button>
+    </div>
+  </sc-if>
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background: var(--bg); padding: 100px clamp(16px, 4vw, 80px) 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 40px;">
+    <ul aria-label="Partners" style="list-style: none; margin: 0; padding: 16px 0; width: 183px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 32px;">
+      <li style="width: 130px;"><img src="/images/1e98a0233822bbe7aa2359fe7c5b18ed.png" alt="Emblem of Nepal" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 175px;"><img src="/images/196e227ea9710dbe99be64c4cc30628c.png" alt="German Cooperation, implemented by GIZ" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 130px;"><img src="/images/7edbd2bc361c1e2ed9b09095361f0ef4.png" alt="Federal Ministry for Economic Cooperation and Development (BMZ)" style="width: 100%; height: auto; display: block;"></li>
+    </ul>
+    <nav aria-label="Quick links" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Quick Links</h2>
+      <a href="/">Home</a>
+      <a href="/project">Project</a>
+      <a href="/exhibition">Exhibition</a>
+      <a href="/then-and-now">Then &amp; Now</a>
+      <a href="/voices">Voices</a>
+    </nav>
+    <nav aria-label="Explore" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Explore</h2>
+      <a href="/timeline">Timeline</a>
+      <a href="/resources">Resources</a>
+      <a href="/partners">Partners</a>
+      <a href="/photo-archive">Photo archive</a>
+      <a href="/contact">Contact</a>
+      <a href="/visit">Visit</a>
+    </nav>
+    <nav aria-label="Others" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Others</h2>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#cookies">Cookies Policies</a>
+    </nav>
+  </div>
+  <img src="/images/4fd392dc9de33e1ed87fe1121cdbdf93.png" alt="" aria-hidden="true" style="display: block; width: 100%; max-width: 1760px; height: auto; margin: 40px auto 0; filter: var(--line-filter); opacity: .3;">
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":1950}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ lang: 'en', theme: null }, { name: '', email: '', org: '', msg: '', tried: false, sent: false });
+
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const dark = theme === 'dark';
+    const c = dark ? {
+      bg: '#000000', bg2: '#111111', text: '#FFFFFF', body: '#FFFFFF', muted: '#BABABA', label: '#8C8C8C', dim: '#8C8C8C',
+      accent: '#B45115', accentSm: '#E07A3C', stroke: '#4D4D4D', btnBg: '#FFFFFF', btnFg: '#171717',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'none', artFilter: 'none', activeBg: '#1E1E1E'
+    } : {
+      bg: '#FFFFFF', bg2: '#F5F3F0', text: '#171717', body: '#333333', muted: '#5C5C5C', label: '#6B6B6B', dim: '#767676',
+      accent: '#B45115', accentSm: '#A9480F', stroke: '#CFCFCF', btnBg: '#171717', btnFg: '#FFFFFF',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'invert(1)', artFilter: 'brightness(.45) saturate(1.4)', activeBg: '#F3EDE6'
+    };
+    const lang = this.state.lang;
+    const ne = lang === 'ne';
+    const NAVL = [
+      { id: 'home', en: 'Home', ne: 'गृहपृष्ठ', href: '/' },
+      { id: 'project', en: 'Project', ne: 'परियोजना', href: '/project' },
+      { id: 'exhibition', en: 'Exhibition', ne: 'प्रदर्शनी', href: '/exhibition' },
+      { id: 'thennow', en: 'Then & Now', ne: 'तब र अहिले', href: '/then-and-now' },
+      { id: 'voices', en: 'Voices', ne: 'आवाजहरू', href: '/voices' }
+    ];
+    const NAVR = [
+      { id: 'timeline', en: 'Timeline', ne: 'समयरेखा', href: '/timeline' },
+      { id: 'resources', en: 'Resources', ne: 'स्रोत सामग्री', href: '/resources' },
+      { id: 'partners', en: 'Partners', ne: 'साझेदार', href: '/partners' },
+      { id: 'archive', en: 'Photo Archive', ne: 'फोटो अभिलेख', href: '/photo-archive' },
+      { id: 'contact', en: 'Contact', ne: 'सम्पर्क', href: '/contact' }
+    ];
+    const ACTIVE = 'contact';
+    const mk = (n) => ({ label: ne ? n.ne : n.en, href: n.href, current: n.id === ACTIVE ? 'page' : 'false', color: n.id === ACTIVE ? c.accentSm : 'var(--nav-fg)', weight: n.id === ACTIVE ? 700 : 500, bg: n.id === ACTIVE ? c.activeBg : 'transparent', outline: n.id === ACTIVE ? c.stroke : 'transparent' });
+    let pageVals = {};
+    const name = this.state.name || '', email = this.state.email || '';
+    const nameBad = !name.trim();
+    const emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    const tried = !!this.state.tried;
+    pageVals = {
+      name: name, email: email, org: this.state.org || '', msg: this.state.msg || '',
+      setName: (e) => this.setState({ name: e.target.value }),
+      setEmail: (e) => this.setState({ email: e.target.value }),
+      setOrg: (e) => this.setState({ org: e.target.value }),
+      setMsg: (e) => this.setState({ msg: e.target.value }),
+      showNameErr: tried && nameBad, showEmailErr: tried && emailBad,
+      nameInvalid: tried && nameBad ? 'true' : 'false', emailInvalid: tried && emailBad ? 'true' : 'false',
+      submit: (e) => {
+        e.preventDefault();
+        if (nameBad || emailBad) { this.setState({ tried: true }); try { const id = nameBad ? 'ct-name' : 'ct-email'; const el = e.target.querySelector('#' + id); if (el) el.focus(); } catch (err) {} return; }
+        this.setState({ sent: true, tried: false });
+      },
+      sent: !!this.state.sent, notSent: !this.state.sent,
+      firstName: name.trim().split(/\s+/)[0] || '',
+      reset: () => this.setState({ sent: false, name: '', email: '', org: '', msg: '', tried: false })
+    };
+
+    return Object.assign(pageVals, {
+      c: c,
+      visitColor: ACTIVE === 'visit' ? c.accentSm : 'var(--nav-fg)',
+      hdrClass: ACTIVE === 'home' ? 'hdr hdr-over' : 'hdr',
+      visitBg: ACTIVE === 'visit' ? c.activeBg : 'transparent',
+      navL: NAVL.map(mk),
+      navR: NAVR.map(mk),
+      isDark: dark,
+      isLight: !dark,
+      sunColor: dark ? 'var(--nav-fg)' : c.accentSm,
+      moonColor: dark ? c.accentSm : 'var(--nav-fg)',
+      setDark: () => this.setState({ theme: 'dark' }),
+      setLight: () => this.setState({ theme: 'light' }),
+      isEn: !ne,
+      isNe: ne,
+      enColor: ne ? c.muted : c.accentSm,
+      neColor: ne ? c.accentSm : c.muted,
+      setEn: () => this.setState({ lang: 'en' }),
+      setNe: () => this.setState({ lang: 'ne' }),
+      t: ne ? { title: 'हरेक इँटाको एउटा कथा छ', titleLang: 'ne' } : { title: 'Every Brick Tells a Story', titleLang: 'en' }
+    });
+  }
+}
+</script>
+</body>
+</html>

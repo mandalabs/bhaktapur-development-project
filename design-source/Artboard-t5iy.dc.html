@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every Brick Tells a Story: homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;family=Mukta:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"DM Sans","Mukta",system-ui,sans-serif}
+a{color:inherit}
+html{scroll-behavior:smooth}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E07A3C;outline-offset:3px}
+.serif{font-family:"Playfair Display","Noto Serif Devanagari",Georgia,serif}
+.news{font-family:"Newsreader","Playfair Display",Georgia,serif}
+.corm{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px 12px;min-height:44px;box-sizing:border-box;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:filter .18s ease}
+.btn:hover{filter:brightness(.88)}
+.nl{transition:color .18s ease;text-decoration:none}
+.nl:hover,.nl:focus-visible{color:var(--accent-sm) !important}
+.scrollx{overflow-x:auto;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+.hdr{--nav-fg:var(--text)}
+@supports (animation-timeline: scroll()){
+  .hdr-over{animation:hdrBg linear both;animation-timeline:scroll();animation-range:0px 240px}
+  .hero-under{margin-top:-101px}
+  @keyframes hdrBg{from{background-color:transparent;--nav-fg:#FFFFFF}to{background-color:var(--bg);--nav-fg:var(--text)}}
+}
+@media (max-width:1400px){.hdr-over{animation:none}.hero-under{margin-top:0}}
+.topbar{display:flex;align-items:stretch;justify-content:space-between;height:40px}
+.cell{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.tbtn{background:none;border:0;padding:0;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;font:inherit}
+.mainrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
+.nav-left{justify-self:start;display:flex;align-items:stretch;padding-left:clamp(16px,4vw,80px)}
+.mainrow .logo-cell{align-self:center}
+.nav-right{justify-self:end;display:flex;align-items:stretch}
+.visit{display:flex;align-items:center;justify-content:center;padding:0 clamp(24px,2vw,80px);height:59px;border-left:1px solid var(--stroke);font-size:16px;font-weight:700;letter-spacing:.16em;text-decoration:none}
+@media (max-width:1400px){
+  .mainrow{grid-template-columns:minmax(0,1fr) auto}
+  .logo-cell{grid-column:1;grid-row:1;justify-self:start;padding:0 16px}
+  .nav-right{grid-column:2;grid-row:1;justify-self:end}
+  .nav-right .navlinks{display:none}
+  .nav-left{grid-column:1 / -1;grid-row:2;justify-self:stretch;border-top:1px solid var(--stroke);padding:0 8px}
+  .nav-left .extra{display:flex !important}
+}
+@media (max-width:640px){.cell-wide{padding:0 12px !important;width:auto !important}}
+.foot-col{display:flex;flex-direction:column;gap:20px;padding:10px;font-size:16px;font-weight:700;line-height:28px}
+.foot-col a{text-decoration:none;transition:color .18s ease}
+.foot-col a:hover{color:var(--accent-sm)}
+.tool-in{font:inherit;font-size:16px;height:42px;border:1px solid var(--stroke);border-radius:0;background:transparent;color:var(--text);box-sizing:border-box}
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .reveal{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    .reveal-2{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 8% cover 32%}
+    .reveal-3{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 16% cover 38%}
+    .hero-img{animation:bdp-zoom linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    .hero-copy{animation:bdp-lift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  }
+}
+@keyframes bdp-rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+/* Subtle float: each content block drifts up a little faster than the page as it passes through view */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    :where(section > *:not(.bt-track, .ww-stick)){animation:bdp-float linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    #top > *,.ww > *,.ex > *,.bt-intro{animation:none}
+  }
+}
+@keyframes bdp-float{from{translate:0 28px}to{translate:0 -28px}}
+@keyframes bdp-zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes bdp-lift{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px)}}
+/* Three stages: plain row by default; scroll-driven where supported */
+.stages{position:relative}
+.stick{display:flex;flex-wrap:wrap;gap:0}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:40px}
+.stack figure{margin:0;position:relative}
+.stack img{width:100%;height:420px;object-fit:cover;display:block}
+.stack figcaption{margin-top:10px;font-size:16px;font-weight:500}
+.shade{display:none}
+@media (max-width:760px){.stack{grid-template-columns:1fr}.stack img{height:360px}}
+
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .reveal{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    .reveal-2{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 8% cover 32%}
+    .reveal-3{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 16% cover 38%}
+    .progress{animation:bdp-grow linear both;animation-timeline:scroll(root)}
+    .hero-img{animation:bdp-zoom linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    .hero-copy{animation:bdp-lift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+
+    .stages{height:2400px;view-timeline-name:--stg}
+    .stick{position:sticky;top:101px;height:900px;flex-wrap:nowrap}
+    .stack{display:block;position:relative;padding:0;height:100%}
+    .stack figure{position:absolute;inset:0}
+    .stack img{height:100%}
+    .stack figcaption{display:none}
+    .shade{display:block}
+    .st-2{animation:bdp-in linear both;animation-timeline:--stg;animation-range:contain 30% contain 40%}
+    .st-3{animation:bdp-in linear both;animation-timeline:--stg;animation-range:contain 63% contain 73%}
+    .lb-1{animation:lb-off linear both;animation-timeline:--stg;animation-range:contain 30% contain 40%}
+    .lb-2{animation:lb-mid linear both;animation-timeline:--stg;animation-range:contain 30% contain 73%}
+    .lb-3{animation:lb-on linear both;animation-timeline:--stg;animation-range:contain 63% contain 73%}
+    .bar-1{animation:bar-off linear both;animation-timeline:--stg;animation-range:contain 30% contain 40%}
+    .bar-2{animation:bar-mid linear both;animation-timeline:--stg;animation-range:contain 30% contain 73%}
+    .bar-3{animation:bar-on linear both;animation-timeline:--stg;animation-range:contain 63% contain 73%}
+    @media (max-width:900px){
+      .stick{flex-direction:column;height:760px}
+      .stick > .stage-text{padding:24px 16px !important;flex:0 0 auto !important}
+      .stick > .stage-pics{flex:1 1 auto !important;min-height:0}
+    }
+  }
+}
+@keyframes bdp-rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes bdp-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bdp-zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes bdp-lift{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px)}}
+@keyframes bdp-in{from{opacity:0}to{opacity:1}}
+@keyframes lb-off{from{color:var(--accent);font-size:32px}to{color:var(--dim);font-size:24px}}
+@keyframes lb-on{from{color:var(--dim);font-size:24px}to{color:var(--accent);font-size:32px}}
+@keyframes lb-mid{0%{color:var(--dim);font-size:24px}23%,77%{color:var(--accent);font-size:32px}100%{color:var(--dim);font-size:24px}}
+@keyframes bar-off{from{background:var(--accent-bar);width:6px}to{background:transparent;width:4px}}
+@keyframes bar-on{from{background:transparent;width:4px}to{background:var(--accent-bar);width:6px}}
+@keyframes bar-mid{0%{background:transparent;width:4px}23%,77%{background:var(--accent-bar);width:6px}100%{background:transparent;width:4px}}
+
+.intro2{display:grid;grid-template-columns:minmax(0,720fr) minmax(0,976fr);gap:64px;align-items:center;min-height:840px}
+.intro2-art{position:relative;width:100%;aspect-ratio:976 / 680}
+@media (max-width:900px){.intro2{grid-template-columns:minmax(0,1fr);min-height:0}}
+
+.sw-wrap{view-timeline-name:--intro-text}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .sw{color:color-mix(in srgb, var(--text) 32%, var(--bg));animation:swIn linear both;animation-timeline:--intro-text}
+    .sw-o{animation-name:swInO}
+    @keyframes swIn{from{color:color-mix(in srgb, var(--text) 32%, var(--bg))}to{color:var(--text)}}
+    @keyframes swInO{from{color:color-mix(in srgb, var(--text) 32%, var(--bg))}to{color:var(--accent-sm)}}
+  }
+}
+
+/* What / Who / Next: stacked by default; pinned slide-in where scroll timelines work */
+.ww{padding:0 30px 40px}
+.ww-item{display:flex;flex-direction:column}
+.ww-img{overflow:hidden}
+.ww-img img{display:block;width:100%;height:560px;object-fit:cover}
+.ww-text{display:flex;flex-direction:column;gap:20px;padding:56px clamp(0px,2.6vw,50px) 80px;background:var(--bg)}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px){
+    .ww{height:3600px;view-timeline-name:--ww;padding:0}
+    .ww-stick{position:sticky;top:101px;height:calc(100vh - 101px);min-height:640px;overflow:hidden;padding:0 30px 30px;box-sizing:border-box}
+    .ww-item{position:absolute;inset:0 30px 30px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+    .ww-img img{height:100%}
+    .ww-text{padding:40px clamp(0px,2.6vw,50px) 24px}
+    .ww-2 .ww-img,.ww-3 .ww-img{animation:wwWipe linear both;animation-timeline:--ww}
+    .ww-2 .ww-text,.ww-3 .ww-text{animation:wwIn linear both;animation-timeline:--ww}
+    .ww-1 .ww-text{animation:wwOut linear both;animation-timeline:--ww;animation-range:contain 0% contain 50.1%}
+    .ww-2 .ww-img,.ww-2 .ww-text{animation-range:contain 0% contain 50.1%}
+    .ww-2 .ww-text{animation-name:wwIn,wwOut2;animation-range:contain 0% contain 50.1%,contain 50% contain 100%}
+    .ww-3 .ww-img,.ww-3 .ww-text{animation-range:contain 50% contain 100%}
+    @keyframes wwWipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+    @keyframes wwIn{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}
+    @keyframes wwOut{from{transform:none;opacity:1}to{transform:translateX(-25%);opacity:0}}
+    @keyframes wwOut2{from{opacity:1}to{opacity:0}}
+  }
+}
+
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.75fr) minmax(0,1fr);gap:60px;align-items:stretch}
+@media (max-width:900px){.ex{grid-template-columns:minmax(0,1fr);gap:40px}.ex .ex-l,.ex .ex-r{height:420px !important}}
+/* Exhibition CTA: the two pictures meet in the middle, then part like doors as it scrolls in */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1240px){
+    .ex{view-timeline-name:--ex}
+    .ex-l,.ex-r{position:relative;z-index:2;animation:linear both;animation-timeline:--ex;animation-range:entry 35% cover 52%}
+    .ex-l{animation-name:exL}
+    .ex-r{animation-name:exR}
+    .ex-t{animation:exT linear both;animation-timeline:--ex;animation-range:cover 38% cover 55%}
+    @keyframes exL{from{transform:translateX(calc((100vw - 180px) * .13636 + 78px))}to{transform:none}}
+    @keyframes exR{from{transform:translateX(calc((100vw - 180px) * -.13636 - 78px))}to{transform:none}}
+    @keyframes exT{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  }
+}
+
+/* One building, three times: three columns; a black panel rises over each in turn */
+.bt-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 64px;padding:110px clamp(16px,4.2vw,80px) 48px}
+.bt-track{padding:0 clamp(0px,1.6vw,30px) 40px}
+.bt-stick{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.bt-col{position:relative;overflow:hidden;display:flex;flex-direction:column;background:#171717}
+.bt-col img{display:block;width:100%;height:520px;object-fit:cover}
+.bt-panel{background:#0B0B0B;color:#FFFFFF;padding:32px 36px 36px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto}
+.bt-step{margin:0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#BABABA}
+.bt-step span{color:#E07A3C}
+.bt-h{margin:0;font-size:38px;font-weight:500;line-height:1.08;color:#FFFFFF}
+.bt-p{margin:0;font-size:16px;line-height:25px;color:#D9D9D9}
+.bt-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:auto 0 0;padding-top:16px;font-size:14px}
+.bt-dl dt{color:#8C8C8C;padding-bottom:10px;border-bottom:1px solid #333}
+.bt-dl dd{margin:0;padding-bottom:10px;border-bottom:1px solid #333}
+@media (max-width:900px){.bt-stick{grid-template-columns:minmax(0,1fr)}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px){
+    .bt-track{height:2400px;view-timeline-name:--bt;padding-bottom:0}
+    .bt-stick{position:sticky;top:101px;height:calc(100vh - 101px);min-height:640px}
+    .bt-col img{position:absolute;inset:0;height:100%}
+    .bt-panel{position:absolute;left:0;right:0;bottom:0;min-height:52%;box-sizing:border-box;transform:translateY(101%);animation:btUp linear both;animation-timeline:--bt}
+    .bt-1 .bt-panel{animation-range:contain 0% contain 33.4%}
+    .bt-2 .bt-panel{animation-range:contain 33.3% contain 66.7%}
+    .bt-3 .bt-panel{animation-range:contain 66.6% contain 100%}
+    @keyframes btUp{from{transform:translateY(101%)}to{transform:translateY(0)}}
+  }
+}
+
+/* Page loader: the logo's four bricks stack, then the page shows */
+.ld{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);color:var(--text);visibility:hidden;opacity:0;pointer-events:none}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld-stack{display:grid;grid-template-columns:62px 62px;grid-template-rows:31px 31px;gap:7px}
+.ld-b{display:block;box-sizing:border-box}
+.ld-b.f{background:currentColor}
+.ld-b.o{border:2px solid currentColor}
+.ld-word{line-height:1;text-align:center}
+.ld-word b{display:block;font-size:20px;font-weight:500;letter-spacing:.24em;padding-left:.24em}
+.ld-word span{display:block;margin-top:6px;font-size:10px;font-weight:500;letter-spacing:.06em}
+@media (prefers-reduced-motion: no-preference){
+  .ld{animation:ldOut 1.2s ease both}
+  .ld-b{animation:ldDrop .45s cubic-bezier(.25,1.5,.5,1) both}
+  .ld-b:nth-child(3){animation-delay:.05s}
+  .ld-b:nth-child(4){animation-delay:.2s}
+  .ld-b:nth-child(1){animation-delay:.35s}
+  .ld-b:nth-child(2){animation-delay:.5s}
+}
+@keyframes ldOut{0%,74%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ldDrop{0%{opacity:0;transform:translateY(-90px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ldWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Home, second section: on hover the drawing comes to life, the craftspeople at work */
+.bld{position:absolute;left:26.64%;top:8.68%;width:67.01%;height:auto;aspect-ratio:654 / 555;overflow:visible;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.bld *{transform-box:view-box}
+.intro2-art{cursor:default}
+@media (prefers-reduced-motion: no-preference){
+  .bld-lift{animation:bldLift 3s ease-in-out infinite}
+  .bld-brick{animation:bldBrick 2.4s ease-in-out infinite}
+  .bld-tap{opacity:0;animation:bldFlash 2.4s linear infinite}
+  .bld-dust{opacity:0;transform-origin:150px 505px;animation:bldDust 2.4s ease-out infinite}
+  .bld-dust.d2{animation-delay:.15s}
+  .bld-hammer{transform-origin:484px 392px;animation:bldHammer .8s cubic-bezier(.5,0,.6,1) infinite}
+  .bld-spark{opacity:0;animation:bldSpark .8s linear infinite}
+  .bld-wall{stroke-dasharray:70;stroke-dashoffset:70;fill:rgba(224,122,60,0);animation:bldWall 4s ease infinite}
+  .bld-wall.w2{animation-delay:.45s}.bld-wall.w3{animation-delay:.9s}.bld-wall.w4{animation-delay:1.35s}.bld-wall.w5{animation-delay:1.8s}
+  .bld *{animation-play-state:paused}
+  .intro2-art:hover .bld,.intro2:focus-within .bld{opacity:1}
+  .intro2-art:hover .bld *,.intro2:focus-within .bld *{animation-play-state:running}
+}
+@keyframes bldLift{0%,10%{transform:translateY(0)}50%,60%{transform:translateY(-206px)}100%{transform:translateY(0)}}
+@keyframes bldBrick{0%{transform:translate(0,0);opacity:0}8%{opacity:1}35%{transform:translate(52px,-46px)}60%,82%{transform:translate(110px,-62px);opacity:1}100%{transform:translate(110px,-62px);opacity:0}}
+@keyframes bldFlash{0%,58%{opacity:0}62%{opacity:1}70%,100%{opacity:0}}
+@keyframes bldDust{0%{opacity:0;transform:scale(.4)}6%{opacity:.9}30%,100%{opacity:0;transform:scale(1.8)}}
+@keyframes bldHammer{0%{transform:rotate(-28deg)}55%{transform:rotate(-28deg)}75%{transform:rotate(6deg)}100%{transform:rotate(-28deg)}}
+@keyframes bldSpark{0%,72%{opacity:0}76%{opacity:1}90%,100%{opacity:0}}
+@keyframes bldWall{0%{stroke-dashoffset:70;fill:rgba(224,122,60,0)}18%{stroke-dashoffset:0;fill:rgba(224,122,60,0)}28%,80%{stroke-dashoffset:0;fill:rgba(224,122,60,.28)}100%{stroke-dashoffset:0;fill:rgba(224,122,60,0);opacity:0}}
+</style>
+</helmet>
+
+<div style="--bg: {{ c.bg }}; --bg2: {{ c.bg2 }}; --text: {{ c.text }}; --body: {{ c.body }}; --muted: {{ c.muted }}; --label: {{ c.label }}; --dim: {{ c.dim }}; --accent: {{ c.accent }}; --accent-sm: {{ c.accentSm }}; --accent-bar: #B45115; --stroke: {{ c.stroke }}; --btn-bg: {{ c.btnBg }}; --btn-fg: {{ c.btnFg }}; --line-filter: {{ c.lineFilter }}; --art-filter: {{ c.artFilter }}; width: 100%; background: var(--bg); color: var(--text); transition: background-color .25s ease, color .25s ease;">
+
+<!-- PAGE LOADER -->
+<div class="ld" aria-hidden="true">
+  <div class="ld-in">
+    <span class="ld-stack"><span class="ld-b f"></span><span class="ld-b o"></span><span class="ld-b o"></span><span class="ld-b f"></span></span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="{{ hdrClass }}" style="position: sticky; top: 0; z-index: 30; background: var(--bg);">
+  <div class="topbar">
+    <div class="cell cell-wide" role="group" aria-label="Theme" style="width: 227px; border-right: 1px solid var(--stroke);">
+      <button type="button" class="tbtn" onClick="{{ setLight }}" aria-pressed="{{ isLight }}" aria-label="Light theme" style="color: {{ sunColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+      <span aria-hidden="true" style="color: var(--muted);">|</span>
+      <button type="button" class="tbtn" onClick="{{ setDark }}" aria-pressed="{{ isDark }}" aria-label="Dark theme" style="color: {{ moonColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>
+      </button>
+    </div>
+    <div style="display: flex; align-items: stretch;">
+      <div class="cell cell-wide" role="group" aria-label="Language" style="border-left: 1px solid var(--stroke); width: 209px; box-sizing: border-box;">
+        <button type="button" class="tbtn" onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="width: auto; padding: 0 6px; font-size: 15px; font-weight: 700; color: {{ enColor }};">EN</button>
+        <span aria-hidden="true" style="color: var(--muted);">|</span>
+        <button type="button" class="tbtn" lang="ne" onClick="{{ setNe }}" aria-pressed="{{ isNe }}" style="width: auto; padding: 0 6px; font-family: Mukta, sans-serif; font-size: 16px; font-weight: 600; color: {{ neColor }};">नेपाली</button>
+      </div>
+    </div>
+  </div>
+  <div class="mainrow">
+    <nav aria-label="Main" class="nav-left scrollx">
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 0; white-space: nowrap;">
+        <sc-for list="{{ navL }}" as="n" hint-placeholder-count="5">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li class="extra" style="display: none;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+    </nav>
+    <a href="/" class="logo-cell" aria-label="Bhaktapur Development Project, home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--nav-fg); padding: 8px 0;">
+      <span aria-hidden="true" style="display: grid; grid-template-columns: 26px 26px; grid-template-rows: 13px 13px; column-gap: 3px; row-gap: 3px;">
+        <span style="background: currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="background: currentColor;"></span>
+      </span>
+      <span style="line-height: 1; font-size: 16px">
+        <span style="display: block; font-size: 17px; font-weight: 500; letter-spacing: .2em; margin-right: -.2em;">BHAKTAPUR</span>
+        <span aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 9px; font-weight: 500; margin-top: 5px;"><span>D</span><span>E</span><span>V</span><span>E</span><span>L</span><span>O</span><span>P</span><span>M</span><span>E</span><span>N</span><span>T</span><span style="width: 4px;"></span><span>P</span><span>R</span><span>O</span><span>J</span><span>E</span><span>C</span><span>T</span></span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <ul class="navlinks scrollx" style="list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; gap: 0; white-space: nowrap; align-items: stretch;">
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+      <a href="/visit" class="visit nl" style="color: {{ visitColor }}; background: {{ visitBg }};">VISIT</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+
+
+<!-- INTRO -->
+<section id="top" class="hero-under" style="position: relative; height: 953px; overflow: hidden; background: #000000; color: #FFFFFF; padding: 0; box-sizing: border-box;">
+  <div style="position: relative; height: 100%; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding: 160px clamp(16px, 4vw, 80px) 80px; box-sizing: border-box;">
+    <img class="hero-img" src="/images/5f4e9d08ce1c24c5c511b85a30403e1c.jpg" alt="A tiered temple on a brick-paved Bhaktapur square, seen through a carved wooden window, with one man standing in the square" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%), linear-gradient(62deg, rgba(0,0,0,.7) 1%, rgba(0,0,0,.25) 45%, rgba(0,0,0,0) 99%);"></div>
+    <div class="hero-copy" style="position: relative; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; max-width: 667px;">
+      <p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 20px;">Bhaktapur Durbar Square, 19 to 24 January 2027</p>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <h1 class="serif" lang="{{ t.titleLang }}" style="margin: 0; font-size: clamp(48px, 5vw, 72px); font-weight: 500; line-height: 1.17;">{{ t.title }}</h1>
+        <p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 30px;">Bhaktapur Development Project: Then, Now and Next</p>
+      </div>
+      <a class="btn" href="#story" style="background: #FFFFFF; color: #171717;"><span>Explore Exhibition</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+    </div>
+    <a href="#story" class="nl" style="position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 12px 0; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #FFFFFF;">SCROLL TO EXPLORE
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+    </a>
+  </div>
+</section><section id="story" class="intro2" style="background: var(--bg); padding: 80px clamp(16px, 4vw, 80px); box-sizing: border-box;">
+  <div class="sw-wrap" style="display: flex; flex-direction: column; gap: 32px; min-width: 0;">
+    <p aria-label="This is an archive of that work, and of the people who carried it on." style="margin: 0; font-size: 18px; font-weight: 500; line-height: 32px; color: var(--accent-sm);"><span aria-hidden="true"><span class="sw sw-o" style="animation-range: cover 18.0% cover 26.0%;">This</span> <span class="sw sw-o" style="animation-range: cover 18.7% cover 26.7%;">is</span> <span class="sw sw-o" style="animation-range: cover 19.4% cover 27.4%;">an</span> <span class="sw sw-o" style="animation-range: cover 20.0% cover 28.0%;">archive</span> <span class="sw sw-o" style="animation-range: cover 20.7% cover 28.7%;">of</span> <span class="sw sw-o" style="animation-range: cover 21.4% cover 29.4%;">that</span> <span class="sw sw-o" style="animation-range: cover 22.1% cover 30.1%;">work,</span><br><span class="sw sw-o" style="animation-range: cover 22.8% cover 30.8%;">and</span> <span class="sw sw-o" style="animation-range: cover 23.4% cover 31.4%;">of</span> <span class="sw sw-o" style="animation-range: cover 24.1% cover 32.1%;">the</span> <span class="sw sw-o" style="animation-range: cover 24.8% cover 32.8%;">people</span> <span class="sw sw-o" style="animation-range: cover 25.5% cover 33.5%;">who</span> <span class="sw sw-o" style="animation-range: cover 26.2% cover 34.2%;">carried</span> <span class="sw sw-o" style="animation-range: cover 26.8% cover 34.8%;">it</span> <span class="sw sw-o" style="animation-range: cover 27.5% cover 35.5%;">on.</span></span></p>
+    <p class="serif" aria-label="In 1970, Germany marked a royal wedding by paying to restore one ruined building in Bhaktapur. That building led to a twelve year project. The project ended in 1986. Bhaktapur has been restoring itself ever since." style="margin: 0; font-size: 32px; font-weight: 400; line-height: 1.33; color: var(--text); width: 604px; max-width: 100%;"><span aria-hidden="true"><span class="sw" style="animation-range: cover 28.2% cover 36.2%;">In</span> <span class="sw" style="animation-range: cover 28.9% cover 36.9%;">1970,</span> <span class="sw" style="animation-range: cover 29.6% cover 37.6%;">Germany</span> <span class="sw" style="animation-range: cover 30.2% cover 38.2%;">marked</span> <span class="sw" style="animation-range: cover 30.9% cover 38.9%;">a</span> <span class="sw" style="animation-range: cover 31.6% cover 39.6%;">royal</span> <span class="sw" style="animation-range: cover 32.3% cover 40.3%;">wedding</span> <span class="sw" style="animation-range: cover 33.0% cover 41.0%;">by</span> <span class="sw" style="animation-range: cover 33.6% cover 41.6%;">paying</span> <span class="sw" style="animation-range: cover 34.3% cover 42.3%;">to</span> <span class="sw" style="animation-range: cover 35.0% cover 43.0%;">restore</span> <span class="sw" style="animation-range: cover 35.7% cover 43.7%;">one</span> <span class="sw" style="animation-range: cover 36.4% cover 44.4%;">ruined</span> <span class="sw" style="animation-range: cover 37.0% cover 45.0%;">building</span> <span class="sw" style="animation-range: cover 37.7% cover 45.7%;">in</span> <span class="sw" style="animation-range: cover 38.4% cover 46.4%;">Bhaktapur.</span> <span class="sw" style="animation-range: cover 39.1% cover 47.1%;">That</span> <span class="sw" style="animation-range: cover 39.8% cover 47.8%;">building</span> <span class="sw" style="animation-range: cover 40.4% cover 48.4%;">led</span> <span class="sw" style="animation-range: cover 41.1% cover 49.1%;">to</span> <span class="sw" style="animation-range: cover 41.8% cover 49.8%;">a</span> <span class="sw" style="animation-range: cover 42.5% cover 50.5%;">twelve</span> <span class="sw" style="animation-range: cover 43.2% cover 51.2%;">year</span> <span class="sw" style="animation-range: cover 43.8% cover 51.8%;">project.</span> <span class="sw" style="animation-range: cover 44.5% cover 52.5%;">The</span> <span class="sw" style="animation-range: cover 45.2% cover 53.2%;">project</span> <span class="sw" style="animation-range: cover 45.9% cover 53.9%;">ended</span> <span class="sw" style="animation-range: cover 46.6% cover 54.6%;">in</span> <span class="sw" style="animation-range: cover 47.2% cover 55.2%;">1986.</span> <span class="sw" style="animation-range: cover 47.9% cover 55.9%;">Bhaktapur</span> <span class="sw" style="animation-range: cover 48.6% cover 56.6%;">has</span> <span class="sw" style="animation-range: cover 49.3% cover 57.3%;">been</span> <span class="sw" style="animation-range: cover 50.0% cover 58.0%;">restoring</span> <span class="sw" style="animation-range: cover 50.6% cover 58.6%;">itself</span> <span class="sw" style="animation-range: cover 51.3% cover 59.3%;">ever</span> <span class="sw" style="animation-range: cover 52.0% cover 60.0%;">since.</span></span></p>
+  </div>
+  <div class="intro2-art reveal-2" role="img" aria-label="Line drawing of a Newar house under repair: bamboo scaffolding, carved windows and two craftspeople at work">
+    <img src="/images/a78e8083e1ff22cc61e124a70ad65bfa.png" alt="" style="position: absolute; left: 26.64%; top: 8.68%; width: 67.01%; height: auto; filter: var(--art-filter);">
+    <!-- on hover: the craftspeople get to work -->
+    <svg class="bld" viewBox="0 0 654 555" aria-hidden="true">
+      <g fill="none" stroke="#E07A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- pulley on the scaffolding: a basket of bricks goes up and comes down -->
+        <line x1="78" y1="178" x2="78" y2="440" stroke-dasharray="3 4" stroke-width="1.4"></line>
+        <circle cx="78" cy="172" r="6"></circle>
+        <g class="bld-lift"><rect x="68" y="404" width="20" height="14" fill="rgba(224,122,60,.22)"></rect><path d="M68 404 L78 394 L88 404"></path></g>
+        <!-- left mason: carries a brick from the pile to the wall -->
+        <rect class="bld-brick" x="122" y="484" width="22" height="10" fill="rgba(224,122,60,.3)"></rect>
+        <g class="bld-tap"><path d="M248 412 l7 -6 M252 424 l9 0 M248 436 l7 6"></path></g>
+        <!-- dust from the brick pile -->
+        <circle class="bld-dust d1" cx="140" cy="503" r="5" stroke-width="1.4"></circle>
+        <circle class="bld-dust d2" cx="158" cy="508" r="4" stroke-width="1.4"></circle>
+        <!-- right carpenter: hammer strikes the window frame -->
+        <g class="bld-hammer"><path d="M484 392 L500 366" stroke-width="2.6"></path><rect x="493" y="356" width="16" height="9" rx="1" transform="rotate(30 501 360)" fill="rgba(224,122,60,.35)"></rect></g>
+        <g class="bld-spark"><path d="M512 356 l8 -6 M516 366 l10 0 M512 376 l8 6"></path></g>
+        <!-- the wall fills in, brick by brick -->
+        <rect class="bld-wall w1" x="548" y="398" width="24" height="11"></rect>
+        <rect class="bld-wall w2" x="575" y="398" width="24" height="11"></rect>
+        <rect class="bld-wall w3" x="561" y="412" width="24" height="11"></rect>
+        <rect class="bld-wall w4" x="548" y="426" width="24" height="11"></rect>
+        <rect class="bld-wall w5" x="575" y="426" width="24" height="11"></rect>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ONE BUILDING, THREE TIMES -->
+<section id="stages" class="bt" aria-labelledby="stages-h" style="background: var(--bg);">
+  <div class="bt-intro">
+    <div>
+      <p style="margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-sm);">Ganesh Mandir, Bholachhen</p>
+      <h2 id="stages-h" class="serif" style="margin: 0; font-size: 44px; font-weight: 600; line-height: 1.1;">One building, three times</h2>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 520px;">
+      <p style="margin: 0; font-size: 18px; font-weight: 500; line-height: 28px; color: var(--body);">Between the first photograph and the last, fifty years and four generations of masons, carpenters and carvers.</p>
+      <a class="btn" href="/then-and-now" style="background: var(--btn-bg); color: var(--btn-fg);">View All 40 Photographs
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+      </a>
+    </div>
+  </div>
+  <div class="bt-track">
+    <ol class="bt-stick">
+      <li class="bt-col bt-1">
+        <img src="/images/44c392e4b8f4d3c099177213aeeb4d5e.jpg" alt="Ganesh Mandir, Bholachhen, in the 1970s: its brick shikhara cracked and its base strewn with rubble" style="filter: sepia(.2);">
+        <div class="bt-panel">
+          <p class="bt-step"><span>01</span> / 03 · Then</p>
+          <h3 class="corm bt-h">The building, falling</h3>
+          <p class="bt-p">Ganesh Mandir in the 1970s. Its shikhara of shaped terracotta brick is cracked, and rubble lies around the base.</p>
+          <dl class="bt-dl"><dt>Photograph</dt><dd>1970s, project archive</dd></dl>
+        </div>
+      </li>
+      <li class="bt-col bt-2" style="background: #F2EFEA;">
+        <img src="/images/f31d851d64d022ba66e87b01c9690025.jpg" alt="Front elevation of Ganesh Mandir at Bholachhen Square, ink drawing at 1:20 by the Bhaktapur Development Project, 1977" style="object-position: 50% 12%;">
+        <div class="bt-panel">
+          <p class="bt-step"><span>02</span> / 03 · The drawing</p>
+          <h3 class="corm bt-h">How it was measured</h3>
+          <p class="bt-p">Before any work began, the project team measured the temple and drew it by hand: front elevation and boundary wall, at 1:20.</p>
+          <dl class="bt-dl"><dt>Drawn by</dt><dd>B. N. Karmacharya, 12 August 1977</dd><dt>Architects</dt><dd>W. Korn, R. Becker-Ritterspach</dd></dl>
+        </div>
+      </li>
+      <li class="bt-col bt-3">
+        <img src="/images/05694bbd9be2901ed7e46a593120e62f.jpg" alt="Ganesh Mandir today, its red brick shikhara standing among houses">
+        <div class="bt-panel">
+          <p class="bt-step"><span>03</span> / 03 · Now</p>
+          <h3 class="corm bt-h">The building, standing</h3>
+          <p class="bt-p">Masons rebuilt the damaged brickwork and carving. The temple stands today among the houses of Bholachhen, in daily use.</p>
+          <dl class="bt-dl"><dt>Photograph</dt><dd>2026</dd></dl>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- WHAT / WHO / NEXT: pinned, each slides in from the right -->
+<section class="ww" aria-label="What the project did, who kept it going, what comes next" style="background: var(--bg);">
+  <div class="ww-stick">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+      <div class="{{ r.cls }}">
+        <div class="ww-img"><img src="{{ r.img }}" alt="{{ r.alt }}"></div>
+        <article class="ww-text">
+          <p style="margin: 0; font-size: 20px; font-weight: 700; line-height: 30px; letter-spacing: .02em; text-transform: uppercase; color: var(--label);"><span style="color: var(--accent-sm);">{{ r.num }}</span> / 03 · {{ r.label }}</p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px 48px;">
+            <h2 class="serif" style="margin: 0; flex: 1 1 420px; max-width: 800px; font-size: 36px; font-weight: 700; line-height: 44px; color: var(--accent);">{{ r.title }}</h2>
+            <p style="margin: 0; flex: 1 1 360px; max-width: 600px; font-size: 20px; font-weight: 500; line-height: 30px; color: var(--body);">{{ r.text }}</p>
+            <a class="btn" href="{{ r.href }}" style="width: 248px; background: var(--btn-bg); color: var(--btn-fg);">{{ r.cta }} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+          </div>
+        </article>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- EXHIBITION -->
+<section id="exhibition" class="ex" aria-labelledby="ex-h" style="background: var(--bg); padding: 0 30px 40px; overflow: hidden;">
+  <img class="ex-l" src="/images/e30409874f405735c69afdf4ecd401eb.jpg" alt="A carved window with two peacocks in an old brick wall" style="width: 100%; height: 746px; object-fit: cover; display: block;">
+  <div class="ex-t" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; padding: 40px 0;">
+    <p style="margin: 0; font-size: 20px; font-weight: 700; line-height: 30px;">The exhibition</p>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 520px;">
+      <h2 id="ex-h" class="serif" style="margin: 0; width: 100%; font-size: 32px; font-weight: 600; line-height: 48px; padding-bottom: 12px; border-bottom: 1px solid var(--stroke);">Bhaktapur Durbar Square</h2>
+      <p style="margin: 8px 0 0; font-size: 20px; font-weight: 500; line-height: 30px;">19 to 24 January 2027</p>
+      <p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 30px;">Free entry</p>
+    </div>
+    <a class="btn" href="/visit" style="background: var(--btn-bg); color: var(--btn-fg);">Plan your visit <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+  </div>
+  <img class="ex-r" src="/images/a493dfa71a287e0b1fc2492c880d1bf0.jpg" alt="Painting of children flying kites in a Bhaktapur square, with solar panels on the temple roofs" style="width: 100%; height: 746px; object-fit: cover; display: block;">
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background: var(--bg); padding: 100px clamp(16px, 4vw, 80px) 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 40px;">
+    <ul aria-label="Partners" style="list-style: none; margin: 0; padding: 16px 0; width: 183px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 32px;">
+      <li style="width: 130px;"><img src="/images/1e98a0233822bbe7aa2359fe7c5b18ed.png" alt="Emblem of Nepal" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 175px;"><img src="/images/196e227ea9710dbe99be64c4cc30628c.png" alt="German Cooperation, implemented by GIZ" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 130px;"><img src="/images/7edbd2bc361c1e2ed9b09095361f0ef4.png" alt="Federal Ministry for Economic Cooperation and Development (BMZ)" style="width: 100%; height: auto; display: block;"></li>
+    </ul>
+    <nav aria-label="Quick links" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Quick Links</h2>
+      <a href="/">Home</a>
+      <a href="/project">Project</a>
+      <a href="/exhibition">Exhibition</a>
+      <a href="/then-and-now">Then &amp; Now</a>
+      <a href="/voices">Voices</a>
+    </nav>
+    <nav aria-label="Explore" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Explore</h2>
+      <a href="/timeline">Timeline</a>
+      <a href="/resources">Resources</a>
+      <a href="/partners">Partners</a>
+      <a href="/photo-archive">Photo archive</a>
+      <a href="/contact">Contact</a>
+      <a href="/visit">Visit</a>
+    </nav>
+    <nav aria-label="Others" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Others</h2>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#cookies">Cookies Policies</a>
+    </nav>
+  </div>
+  <img src="/images/4fd392dc9de33e1ed87fe1121cdbdf93.png" alt="" aria-hidden="true" style="display: block; width: 100%; max-width: 1760px; height: auto; margin: 40px auto 0; filter: var(--line-filter); opacity: .3;">
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ lang: 'en', theme: null }, {});
+
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const dark = theme === 'dark';
+    const c = dark ? {
+      bg: '#000000', bg2: '#111111', text: '#FFFFFF', body: '#FFFFFF', muted: '#BABABA', label: '#8C8C8C', dim: '#8C8C8C',
+      accent: '#B45115', accentSm: '#E07A3C', stroke: '#4D4D4D', btnBg: '#FFFFFF', btnFg: '#171717',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'none', artFilter: 'none', activeBg: '#1E1E1E'
+    } : {
+      bg: '#FFFFFF', bg2: '#F5F3F0', text: '#171717', body: '#333333', muted: '#5C5C5C', label: '#6B6B6B', dim: '#767676',
+      accent: '#B45115', accentSm: '#A9480F', stroke: '#CFCFCF', btnBg: '#171717', btnFg: '#FFFFFF',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'invert(1)', artFilter: 'brightness(.45) saturate(1.4)', activeBg: '#F3EDE6'
+    };
+    const lang = this.state.lang;
+    const ne = lang === 'ne';
+    const NAVL = [
+      { id: 'home', en: 'Home', ne: 'गृहपृष्ठ', href: '/' },
+      { id: 'project', en: 'Project', ne: 'परियोजना', href: '/project' },
+      { id: 'exhibition', en: 'Exhibition', ne: 'प्रदर्शनी', href: '/exhibition' },
+      { id: 'thennow', en: 'Then & Now', ne: 'तब र अहिले', href: '/then-and-now' },
+      { id: 'voices', en: 'Voices', ne: 'आवाजहरू', href: '/voices' }
+    ];
+    const NAVR = [
+      { id: 'timeline', en: 'Timeline', ne: 'समयरेखा', href: '/timeline' },
+      { id: 'resources', en: 'Resources', ne: 'स्रोत सामग्री', href: '/resources' },
+      { id: 'partners', en: 'Partners', ne: 'साझेदार', href: '/partners' },
+      { id: 'archive', en: 'Photo Archive', ne: 'फोटो अभिलेख', href: '/photo-archive' },
+      { id: 'contact', en: 'Contact', ne: 'सम्पर्क', href: '/contact' }
+    ];
+    const ACTIVE = 'home';
+    const mk = (n) => ({ label: ne ? n.ne : n.en, href: n.href, current: n.id === ACTIVE ? 'page' : 'false', color: n.id === ACTIVE ? c.accentSm : 'var(--nav-fg)', weight: n.id === ACTIVE ? 700 : 500, bg: n.id === ACTIVE ? c.activeBg : 'transparent', outline: n.id === ACTIVE ? c.stroke : 'transparent' });
+    let pageVals = {};
+    pageVals = {
+      rows: [
+        { label: 'What the project did', title: 'Temples and sewers under one project.', text: 'Water, drains, paving and waste rebuilt alongside the maths (priests’ houses) and the monuments.', cta: 'Read About The Project', href: '/project', cls: 'ww-item ww-1', num: '01', img: '/images/fe6978b239ac0d4859ec1fc509daceb1.jpg', alt: 'The carved Peacock Window of Pujari Math set in old brickwork' },
+        { label: 'Who kept it going', title: 'Four decades without a project.', text: 'Artisans, the Municipality, and residents who rebuilt again after 2015.', cta: 'Listen To The Voices', href: '/voices', cls: 'ww-item ww-2', num: '02', img: '/images/a930eda73959962412e35353f1eff2be.jpg', alt: 'A Bhaktapur woodcarver at work on a carved timber panel' },
+        { label: 'What comes next', title: 'The city in ten years.', text: 'Thirty Bhaktapur students painted the city they want in ten years. Here is what they drew.', cta: 'See The Paintings', href: '/exhibition#paintings', cls: 'ww-item ww-3', num: '03', img: '/images/a493dfa71a287e0b1fc2492c880d1bf0.jpg', alt: 'Painting of children flying kites in a Bhaktapur square, with solar panels on the temple roofs' }
+      ]
+    };
+
+    return Object.assign(pageVals, {
+      c: c,
+      visitColor: ACTIVE === 'visit' ? c.accentSm : 'var(--nav-fg)',
+      hdrClass: ACTIVE === 'home' ? 'hdr hdr-over' : 'hdr',
+      visitBg: ACTIVE === 'visit' ? c.activeBg : 'transparent',
+      navL: NAVL.map(mk),
+      navR: NAVR.map(mk),
+      isDark: dark,
+      isLight: !dark,
+      sunColor: dark ? 'var(--nav-fg)' : c.accentSm,
+      moonColor: dark ? c.accentSm : 'var(--nav-fg)',
+      setDark: () => this.setState({ theme: 'dark' }),
+      setLight: () => this.setState({ theme: 'light' }),
+      isEn: !ne,
+      isNe: ne,
+      enColor: ne ? c.muted : c.accentSm,
+      neColor: ne ? c.accentSm : c.muted,
+      setEn: () => this.setState({ lang: 'en' }),
+      setNe: () => this.setState({ lang: 'ne' }),
+      t: ne ? { title: 'हरेक इँटाको एउटा कथा छ', titleLang: 'ne' } : { title: 'Every Brick Tells a Story', titleLang: 'en' }
+    });
+  }
+}
+</script>
+</body>
+</html>

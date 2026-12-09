@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timeline: Every Brick Tells a Story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;family=Mukta:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"DM Sans","Mukta",system-ui,sans-serif}
+a{color:inherit}
+html{scroll-behavior:smooth}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E07A3C;outline-offset:3px}
+.serif{font-family:"Playfair Display","Noto Serif Devanagari",Georgia,serif}
+.news{font-family:"Newsreader","Playfair Display",Georgia,serif}
+.corm{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px 12px;min-height:44px;box-sizing:border-box;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:filter .18s ease}
+.btn:hover{filter:brightness(.88)}
+.nl{transition:color .18s ease;text-decoration:none}
+.nl:hover,.nl:focus-visible{color:var(--accent-sm) !important}
+.scrollx{overflow-x:auto;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+.hdr{--nav-fg:var(--text)}
+@supports (animation-timeline: scroll()){
+  .hdr-over{animation:hdrBg linear both;animation-timeline:scroll();animation-range:0px 240px}
+  .hero-under{margin-top:-101px}
+  @keyframes hdrBg{from{background-color:transparent;--nav-fg:#FFFFFF}to{background-color:var(--bg);--nav-fg:var(--text)}}
+}
+@media (max-width:1400px){.hdr-over{animation:none}.hero-under{margin-top:0}}
+.topbar{display:flex;align-items:stretch;justify-content:space-between;height:40px}
+.cell{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.tbtn{background:none;border:0;padding:0;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;font:inherit}
+.mainrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
+.nav-left{justify-self:start;display:flex;align-items:stretch;padding-left:clamp(16px,4vw,80px)}
+.mainrow .logo-cell{align-self:center}
+.nav-right{justify-self:end;display:flex;align-items:stretch}
+.visit{display:flex;align-items:center;justify-content:center;padding:0 clamp(24px,2vw,80px);height:59px;border-left:1px solid var(--stroke);font-size:16px;font-weight:700;letter-spacing:.16em;text-decoration:none}
+@media (max-width:1400px){
+  .mainrow{grid-template-columns:minmax(0,1fr) auto}
+  .logo-cell{grid-column:1;grid-row:1;justify-self:start;padding:0 16px}
+  .nav-right{grid-column:2;grid-row:1;justify-self:end}
+  .nav-right .navlinks{display:none}
+  .nav-left{grid-column:1 / -1;grid-row:2;justify-self:stretch;border-top:1px solid var(--stroke);padding:0 8px}
+  .nav-left .extra{display:flex !important}
+}
+@media (max-width:640px){.cell-wide{padding:0 12px !important;width:auto !important}}
+.foot-col{display:flex;flex-direction:column;gap:20px;padding:10px;font-size:16px;font-weight:700;line-height:28px}
+.foot-col a{text-decoration:none;transition:color .18s ease}
+.foot-col a:hover{color:var(--accent-sm)}
+.tool-in{font:inherit;font-size:16px;height:42px;border:1px solid var(--stroke);border-radius:0;background:transparent;color:var(--text);box-sizing:border-box}
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .reveal{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    .reveal-2{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 8% cover 32%}
+    .reveal-3{animation:bdp-rise linear both;animation-timeline:view();animation-range:entry 16% cover 38%}
+    .hero-img{animation:bdp-zoom linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    .hero-copy{animation:bdp-lift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  }
+}
+@keyframes bdp-rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+/* Subtle float: each content block drifts up a little faster than the page as it passes through view */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    :where(section > *:not(.bt-track, .ww-stick)){animation:bdp-float linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    #top > *,.ww > *,.ex > *,.bt-intro{animation:none}
+  }
+}
+@keyframes bdp-float{from{translate:0 28px}to{translate:0 -28px}}
+@keyframes bdp-zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes bdp-lift{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px)}}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:2px;font-size:16px;font-weight:700;text-decoration:none;transition:color .18s ease,background-color .18s ease}
+.chip[aria-current="false"]:hover{color:var(--accent-sm) !important}
+.tl-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,660px) minmax(0,660px);gap:24px 48px;align-items:start;padding-bottom:110px;scroll-margin-top:170px}
+.tl-year{margin:0;font-size:48px;line-height:48px;font-weight:400;white-space:pre-line}
+@media (max-width:1100px){.tl-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.tl-img{grid-column:1 / -1}}
+@media (max-width:640px){.tl-row{grid-template-columns:minmax(0,1fr);padding-bottom:72px}}
+
+.tl-era{scroll-margin-top:170px;padding-top:72px}
+.tl-era-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;padding-bottom:28px;border-bottom:1px solid var(--stroke)}
+.tl-list{list-style:none;margin:0;padding:0}
+.tl-item{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) minmax(0,320px);gap:16px 48px;align-items:start;padding:36px 0;border-bottom:1px solid var(--stroke)}
+.tl-when{margin:0;font-size:26px;line-height:32px;color:var(--accent-sm)}
+.tl-body{display:flex;flex-direction:column;gap:14px;max-width:46rem}
+.tl-text{margin:0;font-size:18px;font-weight:500;line-height:29px;color:var(--text)}
+.tl-cite{margin:0;padding-left:12px;border-left:2px solid var(--stroke);font-size:13px;font-style:italic;line-height:20px;color:var(--muted)}
+.tl-cite-l{font-style:normal;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--label);margin-right:4px}
+.tl-pic img{display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover}
+@media (max-width:1100px){.tl-item{grid-template-columns:minmax(120px,160px) minmax(0,1fr)}.tl-pic{grid-column:2}.tl-pic img{max-width:360px}}
+@media (max-width:640px){.tl-item{grid-template-columns:minmax(0,1fr)}.tl-pic{grid-column:auto}}
+
+/* Scroll-spy: the period chip lights while its period crosses a line a third of the way down the screen */
+@supports (timeline-scope: --a) and (animation-timeline: view()){
+  html{timeline-scope:--tl-first,--tl-project,--tl-after,--tl-own,--tl-today}
+  .tl-era-first{view-timeline-name:--tl-first;view-timeline-inset:34% 65%}
+  .chip-first{animation:chipOn linear;animation-timeline:--tl-first}
+  .tl-era-project{view-timeline-name:--tl-project;view-timeline-inset:34% 65%}
+  .chip-project{animation:chipOn linear;animation-timeline:--tl-project}
+  .tl-era-after{view-timeline-name:--tl-after;view-timeline-inset:34% 65%}
+  .chip-after{animation:chipOn linear;animation-timeline:--tl-after}
+  .tl-era-own{view-timeline-name:--tl-own;view-timeline-inset:34% 65%}
+  .chip-own{animation:chipOn linear;animation-timeline:--tl-own}
+  .tl-era-today{view-timeline-name:--tl-today;view-timeline-inset:34% 65%}
+  .chip-today{animation:chipOn linear;animation-timeline:--tl-today}
+  @keyframes chipOn{from,to{background:#B45115;color:#FFFFFF}}
+}
+
+/* Page loader: the logo's four bricks stack, then the page shows */
+.ld{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);color:var(--text);visibility:hidden;opacity:0;pointer-events:none}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld-stack{display:grid;grid-template-columns:62px 62px;grid-template-rows:31px 31px;gap:7px}
+.ld-b{display:block;box-sizing:border-box}
+.ld-b.f{background:currentColor}
+.ld-b.o{border:2px solid currentColor}
+.ld-word{line-height:1;text-align:center}
+.ld-word b{display:block;font-size:20px;font-weight:500;letter-spacing:.24em;padding-left:.24em}
+.ld-word span{display:block;margin-top:6px;font-size:10px;font-weight:500;letter-spacing:.06em}
+@media (prefers-reduced-motion: no-preference){
+  .ld{animation:ldOut 1.2s ease both}
+  .ld-b{animation:ldDrop .45s cubic-bezier(.25,1.5,.5,1) both}
+  .ld-b:nth-child(3){animation-delay:.05s}
+  .ld-b:nth-child(4){animation-delay:.2s}
+  .ld-b:nth-child(1){animation-delay:.35s}
+  .ld-b:nth-child(2){animation-delay:.5s}
+}
+@keyframes ldOut{0%,74%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ldDrop{0%{opacity:0;transform:translateY(-90px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ldWord{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="--bg: {{ c.bg }}; --bg2: {{ c.bg2 }}; --text: {{ c.text }}; --body: {{ c.body }}; --muted: {{ c.muted }}; --label: {{ c.label }}; --dim: {{ c.dim }}; --accent: {{ c.accent }}; --accent-sm: {{ c.accentSm }}; --accent-bar: #B45115; --stroke: {{ c.stroke }}; --btn-bg: {{ c.btnBg }}; --btn-fg: {{ c.btnFg }}; --line-filter: {{ c.lineFilter }}; --art-filter: {{ c.artFilter }}; width: 100%; background: var(--bg); color: var(--text); transition: background-color .25s ease, color .25s ease;">
+
+<!-- PAGE LOADER -->
+<div class="ld" aria-hidden="true">
+  <div class="ld-in">
+    <span class="ld-stack"><span class="ld-b f"></span><span class="ld-b o"></span><span class="ld-b o"></span><span class="ld-b f"></span></span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="{{ hdrClass }}" style="position: sticky; top: 0; z-index: 30; background: var(--bg);">
+  <div class="topbar">
+    <div class="cell cell-wide" role="group" aria-label="Theme" style="width: 227px; border-right: 1px solid var(--stroke);">
+      <button type="button" class="tbtn" onClick="{{ setLight }}" aria-pressed="{{ isLight }}" aria-label="Light theme" style="color: {{ sunColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+      <span aria-hidden="true" style="color: var(--muted);">|</span>
+      <button type="button" class="tbtn" onClick="{{ setDark }}" aria-pressed="{{ isDark }}" aria-label="Dark theme" style="color: {{ moonColor }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>
+      </button>
+    </div>
+    <div style="display: flex; align-items: stretch;">
+      <div class="cell cell-wide" role="group" aria-label="Language" style="border-left: 1px solid var(--stroke); width: 209px; box-sizing: border-box;">
+        <button type="button" class="tbtn" onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="width: auto; padding: 0 6px; font-size: 15px; font-weight: 700; color: {{ enColor }};">EN</button>
+        <span aria-hidden="true" style="color: var(--muted);">|</span>
+        <button type="button" class="tbtn" lang="ne" onClick="{{ setNe }}" aria-pressed="{{ isNe }}" style="width: auto; padding: 0 6px; font-family: Mukta, sans-serif; font-size: 16px; font-weight: 600; color: {{ neColor }};">नेपाली</button>
+      </div>
+    </div>
+  </div>
+  <div class="mainrow">
+    <nav aria-label="Main" class="nav-left scrollx">
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 0; white-space: nowrap;">
+        <sc-for list="{{ navL }}" as="n" hint-placeholder-count="5">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li class="extra" style="display: none;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+    </nav>
+    <a href="/" class="logo-cell" aria-label="Bhaktapur Development Project, home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--nav-fg); padding: 8px 0;">
+      <span aria-hidden="true" style="display: grid; grid-template-columns: 26px 26px; grid-template-rows: 13px 13px; column-gap: 3px; row-gap: 3px;">
+        <span style="background: currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="border: 1px solid currentColor;"></span>
+        <span style="background: currentColor;"></span>
+      </span>
+      <span style="line-height: 1;">
+        <span style="display: block; font-size: 17px; font-weight: 500; letter-spacing: .2em; margin-right: -.2em;">BHAKTAPUR</span>
+        <span aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 9px; font-weight: 500; margin-top: 5px;"><span>D</span><span>E</span><span>V</span><span>E</span><span>L</span><span>O</span><span>P</span><span>M</span><span>E</span><span>N</span><span>T</span><span style="width: 4px;"></span><span>P</span><span>R</span><span>O</span><span>J</span><span>E</span><span>C</span><span>T</span></span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <ul class="navlinks scrollx" style="list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; gap: 0; white-space: nowrap; align-items: stretch;">
+        <sc-for list="{{ navR }}" as="n" hint-placeholder-count="4">
+          <li style="display: flex;"><a class="nl" href="{{ n.href }}" aria-current="{{ n.current }}" style="display: inline-flex; align-items: center; min-height: 59px; height: 100%; box-sizing: border-box; padding: 0 8px; font-size: 16px; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}; outline: 1px solid {{ n.outline }}; outline-offset: -1px;">{{ n.label }}</a></li>
+        </sc-for>
+      </ul>
+      <a href="/visit" class="visit nl" style="color: {{ visitColor }}; background: {{ visitBg }};">VISIT</a>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE HEAD -->
+<section style="background: var(--bg); padding: 115px clamp(16px, 4.7vw, 91px) 96px;">
+  <h1 class="serif" style="margin: 0; font-size: clamp(44px, 5vw, 72px); font-weight: 500; line-height: 1.17; max-width: 877px;">From rubble to a living city</h1>
+  <p style="margin: 16px 0 0; max-width: 40rem; font-size: 24px; font-weight: 500; line-height: 32px; color: var(--muted);">From the first contact between Nepal and Germany in 1958 to the exhibition in 2027, with the source for every entry.</p>
+</section>
+
+<!-- ERA CHIPS -->
+<nav aria-label="Periods" class="scrollx" style="position: sticky; top: 101px; z-index: 20; background: var(--bg); border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke);">
+  <ul style="list-style: none; margin: 0; padding: 10px clamp(16px, 4.2vw, 80px); display: flex; gap: 8px; white-space: nowrap;">
+    <sc-for list="{{ chips }}" as="k" hint-placeholder-count="5">
+      <li><a class="chip {{ k.cls }}" href="{{ k.href }}" title="{{ k.name }}" style="background: transparent; color: var(--text);">{{ k.label }}</a></li>
+    </sc-for>
+  </ul>
+</nav>
+
+<!-- ENTRIES -->
+<section aria-label="Timeline" style="background: var(--bg); padding: 24px clamp(16px, 4.2vw, 80px) 140px;">
+  <sc-for list="{{ eras }}" as="r" hint-placeholder-count="5">
+    <div id="{{ r.id }}" class="{{ r.cls }}">
+      <header class="tl-era-h">
+        <p class="mono" style="margin: 0; font-size: 14px; color: var(--accent-sm);">{{ r.num }}</p>
+        <h2 class="serif" style="margin: 0; font-size: 36px; font-weight: 600; line-height: 1.15;">{{ r.name }}</h2>
+        <p style="margin: 0; font-size: 16px; color: var(--muted);">{{ r.span }}</p>
+      </header>
+      <ol class="tl-list">
+        <sc-for list="{{ r.entries }}" as="e" hint-placeholder-count="5">
+          <li class="tl-item reveal">
+            <p class="news tl-when">{{ e.year }}</p>
+            <div class="tl-body">
+              <p class="tl-text">{{ e.text }}</p>
+              <p class="tl-cite"><b class="tl-cite-l">{{ e.citeLabel }}</b> {{ e.cite }}</p>
+            </div>
+            <div class="tl-pic">
+              <sc-if value="{{ e.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ e.img }}" alt="{{ e.alt }}" loading="lazy"></sc-if>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </sc-for>
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background: var(--bg); padding: 100px clamp(16px, 4vw, 80px) 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 40px;">
+    <ul aria-label="Partners" style="list-style: none; margin: 0; padding: 16px 0; width: 183px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 32px;">
+      <li style="width: 130px;"><img src="/images/1e98a0233822bbe7aa2359fe7c5b18ed.png" alt="Emblem of Nepal" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 175px;"><img src="/images/196e227ea9710dbe99be64c4cc30628c.png" alt="German Cooperation, implemented by GIZ" style="width: 100%; height: auto; display: block;"></li>
+      <li style="width: 130px;"><img src="/images/7edbd2bc361c1e2ed9b09095361f0ef4.png" alt="Federal Ministry for Economic Cooperation and Development (BMZ)" style="width: 100%; height: auto; display: block;"></li>
+    </ul>
+    <nav aria-label="Quick links" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Quick Links</h2>
+      <a href="/">Home</a>
+      <a href="/project">Project</a>
+      <a href="/exhibition">Exhibition</a>
+      <a href="/then-and-now">Then &amp; Now</a>
+      <a href="/voices">Voices</a>
+    </nav>
+    <nav aria-label="Explore" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Explore</h2>
+      <a href="/timeline">Timeline</a>
+      <a href="/resources">Resources</a>
+      <a href="/partners">Partners</a>
+      <a href="/photo-archive">Photo archive</a>
+      <a href="/contact">Contact</a>
+      <a href="/visit">Visit</a>
+    </nav>
+    <nav aria-label="Others" class="foot-col">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 28px; color: var(--label);">Others</h2>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#cookies">Cookies Policies</a>
+    </nav>
+  </div>
+  <img src="/images/4fd392dc9de33e1ed87fe1121cdbdf93.png" alt="" aria-hidden="true" style="display: block; width: 100%; max-width: 1760px; height: auto; margin: 40px auto 0; filter: var(--line-filter); opacity: .3;">
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Theme"},"$preview":{"width":1440,"height":11150}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ lang: 'en', theme: null }, {});
+
+  }
+  renderVals() {
+    const theme = this.state.theme || this.props.theme || 'dark';
+    const dark = theme === 'dark';
+    const c = dark ? {
+      bg: '#000000', bg2: '#111111', text: '#FFFFFF', body: '#FFFFFF', muted: '#BABABA', label: '#8C8C8C', dim: '#8C8C8C',
+      accent: '#B45115', accentSm: '#E07A3C', stroke: '#4D4D4D', btnBg: '#FFFFFF', btnFg: '#171717',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'none', artFilter: 'none', activeBg: '#1E1E1E'
+    } : {
+      bg: '#FFFFFF', bg2: '#F5F3F0', text: '#171717', body: '#333333', muted: '#5C5C5C', label: '#6B6B6B', dim: '#767676',
+      accent: '#B45115', accentSm: '#A9480F', stroke: '#CFCFCF', btnBg: '#171717', btnFg: '#FFFFFF',
+      pillBg: '#B45115', pillFg: '#FFFFFF', lineFilter: 'invert(1)', artFilter: 'brightness(.45) saturate(1.4)', activeBg: '#F3EDE6'
+    };
+    const lang = this.state.lang;
+    const ne = lang === 'ne';
+    const NAVL = [
+      { id: 'home', en: 'Home', ne: 'गृहपृष्ठ', href: '/' },
+      { id: 'project', en: 'Project', ne: 'परियोजना', href: '/project' },
+      { id: 'exhibition', en: 'Exhibition', ne: 'प्रदर्शनी', href: '/exhibition' },
+      { id: 'thennow', en: 'Then & Now', ne: 'तब र अहिले', href: '/then-and-now' },
+      { id: 'voices', en: 'Voices', ne: 'आवाजहरू', href: '/voices' }
+    ];
+    const NAVR = [
+      { id: 'timeline', en: 'Timeline', ne: 'समयरेखा', href: '/timeline' },
+      { id: 'resources', en: 'Resources', ne: 'स्रोत सामग्री', href: '/resources' },
+      { id: 'partners', en: 'Partners', ne: 'साझेदार', href: '/partners' },
+      { id: 'archive', en: 'Photo Archive', ne: 'फोटो अभिलेख', href: '/photo-archive' },
+      { id: 'contact', en: 'Contact', ne: 'सम्पर्क', href: '/contact' }
+    ];
+    const ACTIVE = 'timeline';
+    const mk = (n) => ({ label: ne ? n.ne : n.en, href: n.href, current: n.id === ACTIVE ? 'page' : 'false', color: n.id === ACTIVE ? c.accentSm : 'var(--nav-fg)', weight: n.id === ACTIVE ? 700 : 500, bg: n.id === ACTIVE ? c.activeBg : 'transparent', outline: n.id === ACTIVE ? c.stroke : 'transparent' });
+    let pageVals = {};
+    const SOURCES = {"1": "GTZ, Bhaktapur Development Project (brochure), 2010", "2": "HMG Nepal and FRG, Bhaktapur Development Project: Joint Programme, October 1997", "3": "GIZ, The Living Testament: 50 Years of Nepal–Germany Technical Cooperation, preview February 2026", "4": "Ministry of Foreign Affairs, Government of Nepal, Nepal–Germany relations", "5": "Götz Hagmüller and Suresh Shrestha, The Eight Cornered Gift, asianart.com; ECS Nepal", "6": "The Kathmandu Post, 8 May 2015; The Conversation, Bhaktapur: heritage-led recovery, 2020", "7": "AAN and GIZ Nepal, planning material for the exhibition, 2026"};
+    const ERAS = [{"id": "first", "name": "Before the project: first contact", "span": "1958 to 1972"}, {"id": "project", "name": "The project years", "span": "1974 to 1986"}, {"id": "after", "name": "After the project", "span": "1986 to 1997"}, {"id": "own", "name": "A city on its own", "span": "2007 to 2011"}, {"id": "today", "name": "Earthquake, recovery and today", "span": "2015 to 2027"}];
+    const ENTRIES = [{"era": "first", "year": "4 April 1958", "text": "Nepal and the Federal Republic of Germany establish diplomatic relations.", "src": [4], "img": "", "alt": ""}, {"era": "first", "year": "1961", "text": "Bilateral development cooperation between Nepal and Germany begins. It opens with technical assistance for the Technical Training Institute at Thapathali.", "src": [4], "img": "", "alt": ""}, {"era": "first", "year": "1963", "text": "Germany opens its Embassy in Kathmandu. Financial cooperation through KfW begins.", "src": [4], "img": "", "alt": ""}, {"era": "first", "year": "July 1967", "text": "German President Heinrich Lübke makes a state visit to Nepal. Interested citizens in Germany form the association Rettet die Pagoden Nepals (Save the Pagodas of Nepal), whose campaigning, with the German Embassy in Kathmandu, puts Nepal’s monuments on the German agenda.", "src": [1], "img": "", "alt": ""}, {"era": "first", "year": "1970", "text": "Crown Prince Birendra marries. Germany gives a wedding gift towards restoring a historic building, and the Pujari Math at Dattatreya Square is chosen.", "src": [1], "img": "/images/d84987993a15bbaad927f51f46e30fe3.jpg", "alt": "The carved Peacock Window of the Pujari Math"}, {"era": "first", "year": "1971 to 1972", "text": "German architects, among them Niels Gutschow, restore the Pujari Math. The work rediscovered craft skills in Bhaktapur that were thought lost: woodcarving, traditional roofing, mudbrick building.", "src": [1], "img": "/images/fcc28a865d12cd3d74406ed7f18dd34d.jpg", "alt": "The Pujari Math at Dattatreya Square in 1971, from the project archive"}, {"era": "project", "year": "1974", "text": "The Bhaktapur Development Project begins, agreed between the Government of Nepal and the Federal Republic of Germany. First German experts arrive in May, the bilateral agreement is signed in November and the first Technical Cooperation starts. GTZ ran it on behalf of the German Federal Ministry for Economic Cooperation and Development (BMZ) as the Programm Stadterneuerung und -entwicklung Bhaktapur. In the first year the joint team worked ten construction sites with more than 100 local workers, and within months the city was a construction site employing up to 1,500 residents temporarily.", "src": [1, 2], "img": "/images/6e3633d0c5523ffc8cc7f6db300dcf44.jpg", "alt": "A Bhaktapur building in bamboo scaffolding during restoration in the 1970s"}, {"era": "project", "year": "1974 to 1980", "text": "The first two phases, expert led, known locally as the German project. Phase I ran May 1974 to September 1976 on a budget of NRs 15.5 million, concentrating on basic infrastructure in the eastern section of the town. Phase II ran October 1976 to July 1980 on NRs 25.96 million, with historic monument conservation as the priority. The team was up to 12 German and about 35 Nepalese town planners, architects, engineers, economists and social scientists.", "src": [2, 1], "img": "", "alt": ""}, {"era": "project", "year": "1975", "text": "The Bhaktapur Development Board is formally set up as the Nepali implementing agency.", "src": [2], "img": "", "alt": ""}, {"era": "project", "year": "1977", "text": "The urban development plan is prepared, on the basis of extensive studies of the city’s economy, human resources and surrounding region. Bhaktapur also tries land pooling, a German planning instrument, producing the first planned new-build area for low-income families.", "src": [1], "img": "/images/f31d851d64d022ba66e87b01c9690025.jpg", "alt": "Front elevation of Ganesh Mandir, Bholachhen, drawn by the project in August 1977"}, {"era": "project", "year": "1979", "text": "Bhaktapur Durbar Square is inscribed, with the rest of the Kathmandu Valley, as a UNESCO World Heritage property.", "src": [1], "img": "/images/6861ceb23badb956aefabb9a2019fa14.jpg", "alt": "Bhaktapur Durbar Square"}, {"era": "project", "year": "1979", "text": "Infrastructure work peaks: between 600 and 800 people are at work on 50 to 60 projects. Roads and squares are paved in brick and natural stone in the traditional way, and a bypass road with bus parking is built to take traffic out of the centre.", "src": [1], "img": "", "alt": ""}, {"era": "project", "year": "1979 to 1980", "text": "Mistrust and demonstrations against the project. Complaints and demonstrations accuse the programme of paying too little attention to what residents actually need.", "src": [1], "img": "", "alt": ""}, {"era": "project", "year": "1979 onward", "text": "German experts are re-designated advisers, expatriate numbers fall, and local committees take part in the planning. From 1980 a Nepalese project manager from the Newar community took charge, working with a reduced German team, and a community development unit was created to bring residents into planning and decisions and to mobilise women’s participation in particular. Phase III ran July 1980 to July 1983 on NRs 38.01 million.", "src": [1, 2], "img": "", "alt": ""}, {"era": "project", "year": "1980 to 1986", "text": "The community development unit works with 446 neighbourhood committees across the 17 wards. Committees propose, plan and build their own projects: schools, paving, temple restoration, and then take on maintaining them. The choice of which monuments to restore passes from the programme to the citizens.", "src": [1], "img": "", "alt": ""}, {"era": "project", "year": "1980 to 1986", "text": "Economic promotion. An industrial area on the edge of town with 12 sheds creates around 1,000 jobs; a handicraft bazaar opens in the old town; apprenticeships through the neighbourhood committees build skills, particularly for women, and break the caste restrictions on who could do which trade. An entrepreneur training programme, later rolled out worldwide by GTZ as CEFE, trains 15 local consultants, and an economic development fund run with the Agricultural Development Bank of Nepal lends to around 200 businesses.", "src": [1], "img": "/images/a930eda73959962412e35353f1eff2be.jpg", "alt": "A Bhaktapur woodcarver at work"}, {"era": "project", "year": "1975 to 1986", "text": "Schools and health. Five new schools are built first, then the focus shifts to expanding and improving existing ones, with teacher and parent committees managing the work themselves. Six schools are reconstructed and 37 improved. A health education campaign using theatre, posters and video runs with the neighbourhood committees, committee members are trained as health workers, and teachers produce a practical health education handbook now used by every school in the city. School numbers rise from 27 with 4,862 students in 1975 to 38 with 13,289 students in 1984.", "src": [1, 2], "img": "", "alt": ""}, {"era": "project", "year": "July 1983 to July 1986", "text": "The final phase, on NRs 78.7 million, is organised around handing programmes to the local offices that will have to run them. Its main achievement, in the project’s own account, is the participation of local offices in the work rather than any single piece of construction. The city takes on maintaining the new infrastructure, apart from the sewage treatment plant and the compost plant.", "src": [2], "img": "", "alt": ""}, {"era": "project", "year": "1974 to 1986", "text": "The twelve-year construction record: more than 250 historic and religious monuments restored (182 temples, maths, patis and sattals, 17 hitis and pokharis); 140,586 m² of paving; 2,300 m of asphalted road; 30,820 m of water mains and 30,600 m of sewers; two sewage treatment plants at Sallaghari and Hanumanghat; 4,520 private and 38 public toilets; and 256 hectares of catchment reforestation above the Mahadev Khola intake.", "src": [2, 1], "img": "/images/e98d7af1472d2de2d280437e986f0216.jpg", "alt": "A brick-paved Bhaktapur lane today"}, {"era": "project", "year": "15 July 1986", "text": "The project concludes after twelve years, and a five-year follow-up is agreed.", "src": [2], "img": "", "alt": ""}, {"era": "after", "year": "July 1986 to July 1991", "text": "A five-year post-phase runs to July 1991 on NRs 14.87 million, delivered through the nationwide Urban Development through Local Efforts (UDLE) programme. A monument maintenance office is created under the Department of Archaeology, becoming the permanent Monument Maintenance and Durbar Caretaker Office (MMDCO), with some 800 historical buildings in its remit.", "src": [2], "img": "", "alt": ""}, {"era": "after", "year": "1987", "text": "Chancellor Helmut Kohl visits Nepal, opens the Woodcarving Museum in the restored Pujari Math at Dattatreya Square, and pledges the rebuilding of the Chyasilin Mandap.", "src": [5], "img": "", "alt": ""}, {"era": "after", "year": "1987 to 1990", "text": "The Chyasilin Mandap is rebuilt by Götz Hagmüller and Niels Gutschow with Bhaktapur and Patan craftsmen, using historical photographs and eight recovered original pillars, with an internal steel and concrete frame. Completed 1990.", "src": [5], "img": "", "alt": ""}, {"era": "after", "year": "About 1988", "text": "Bhaktapur introduces an entry fee for tourists. The mayor and council accept, roughly two years after the project ended, that neither central government nor donors will pay to maintain what has been built. The fee had been proposed by the project and argued over since the early 1980s. It became the city’s main source of revenue, funding maintenance and later the colleges.", "src": [1], "img": "", "alt": ""}, {"era": "after", "year": "1992", "text": "The follow-up is phased out. Industrial District Management Ltd, Nepal Water Supply Corporation, the Department of Archaeology and Bhaktapur Municipality complete the remaining works, including rehabilitation of the North Collector, the Hanumanghat and Sallaghari treatment plants and the Maheswari and Byasi sub-sewers.", "src": [2], "img": "", "alt": ""}, {"era": "after", "year": "1996", "text": "The Municipality updates the land use plan a second time on its own, and plans a town extension scheme near Kamal Vinayak to manage growth.", "src": [2], "img": "", "alt": ""}, {"era": "after", "year": "October 1997", "text": "Nepal and the Federal Republic of Germany publish a joint account of the project and its follow-up across nine sectors. The industrial area by then houses 28 industries, among them Nepali paper, ceramics, dairy, polyethylene, handicraft and textile producers.", "src": [2], "img": "/images/a6dde5e14295ed0cacfcf7c40ee76c2c.jpg", "alt": "Cover of the 1997 Bhaktapur Development Project booklet"}, {"era": "own", "year": "2007", "text": "The Kathmandu Valley Water Supply Management Board is founded and takes on water supply and sanitation.", "src": [1], "img": "", "alt": ""}, {"era": "own", "year": "2008", "text": "A survey finds 95 per cent of residents describing the education situation in their city as excellent and 85 per cent satisfied with healthcare; 73 per cent say the programme lastingly improved their living conditions and around 80 per cent rate waste collection positively. Deliberations begin on a further update of the land use plan.", "src": [1], "img": "", "alt": ""}, {"era": "own", "year": "2009", "text": "After long attempts to interest central government and donors, the Municipality decides to repair the sewage treatment plant and main sewers with the city’s own funds, and GTZ’s follow-up persuades the city and the KVWSMB to begin repairs and upgrades, with the aim of returning the Hanumante to a river fit for ritual use.", "src": [1], "img": "", "alt": ""}, {"era": "own", "year": "2009", "text": "A survey counts 123 schools and about 24,000 students, against 27 schools and 4,862 students in 1975, and five city-financed colleges with more than 4,000 students between them. The city that had the lowest literacy rate in Nepal sets itself the goal of becoming a university city with international ties.", "src": [1], "img": "", "alt": ""}, {"era": "own", "year": "2010", "text": "GTZ publishes a brochure documenting the project’s history, successes, failures and lessons learned, with interviews recorded in 2009. Krishna Gyawali, Secretary at the Ministry of Local Development, signs its preface in December 2010.", "src": [1], "img": "/images/74185572277f1772c845290102e7af5d.jpg", "alt": "Cover of the GTZ booklet on the Bhaktapur Development Project"}, {"era": "own", "year": "1 January 2011", "text": "German technical cooperation is reorganised and GTZ’s work continues under Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH.", "src": [7], "img": "", "alt": ""}, {"era": "today", "year": "25 April 2015", "text": "The earthquake. Bhaktapur loses over 300 lives, more than 30,000 houses are damaged and 116 monuments are damaged, 67 of them completely.", "src": [6], "img": "", "alt": ""}, {"era": "today", "year": "2015 onward", "text": "Bhaktapur rebuilds, led by the Municipality, local artisans and residents.", "src": [6], "img": "/images/c352cd3eca7761f086d1b122be1589d7.jpg", "alt": "The Pujari Math today"}, {"era": "today", "year": "2024", "text": "Fifty years of Nepal–Germany technical cooperation are marked, with the Bhaktapur Development Project presented as a living testament to the partnership.", "src": [3], "img": "", "alt": ""}, {"era": "today", "year": "February 2026", "text": "The Living Testament, a bilingual English and Nepali photographic record of the restoration work, is circulated in preview.", "src": [3], "img": "/images/03e51e29f337ca9c74ded77d248f81ac.jpg", "alt": "Cover of The Living Testament"}, {"era": "today", "year": "19 January 2027", "text": "Every Brick Tells a Story opens at Bhaktapur Durbar Square.", "src": [7], "img": "/images/5f4e9d08ce1c24c5c511b85a30403e1c.jpg", "alt": "A temple on Bhaktapur Durbar Square seen through a carved window"}];
+    pageVals = {
+      chips: ERAS.map((r) => ({ label: r.span.replace(' to ', '–'), name: r.name, href: '#era-' + r.id, cls: 'chip-' + r.id })),
+      eras: ERAS.map((r, ri) => ({
+        id: 'era-' + r.id, cls: 'tl-era tl-era-' + r.id, name: r.name, span: r.span, num: String(ri + 1).padStart(2, '0'),
+        entries: ENTRIES.filter((e) => e.era === r.id).map((e) => ({
+          year: e.year, text: e.text,
+          hasImg: !!e.img, img: e.img, alt: e.alt,
+          cite: e.src.map((n) => SOURCES[n]).join('; '),
+          citeLabel: e.src.length > 1 ? 'Sources' : 'Source'
+        }))
+      }))
+    };
+
+    return Object.assign(pageVals, {
+      c: c,
+      visitColor: ACTIVE === 'visit' ? c.accentSm : 'var(--nav-fg)',
+      hdrClass: ACTIVE === 'home' ? 'hdr hdr-over' : 'hdr',
+      visitBg: ACTIVE === 'visit' ? c.activeBg : 'transparent',
+      navL: NAVL.map(mk),
+      navR: NAVR.map(mk),
+      isDark: dark,
+      isLight: !dark,
+      sunColor: dark ? 'var(--nav-fg)' : c.accentSm,
+      moonColor: dark ? c.accentSm : 'var(--nav-fg)',
+      setDark: () => this.setState({ theme: 'dark' }),
+      setLight: () => this.setState({ theme: 'light' }),
+      isEn: !ne,
+      isNe: ne,
+      enColor: ne ? c.muted : c.accentSm,
+      neColor: ne ? c.accentSm : c.muted,
+      setEn: () => this.setState({ lang: 'en' }),
+      setNe: () => this.setState({ lang: 'ne' }),
+      t: ne ? { title: 'हरेक इँटाको एउटा कथा छ', titleLang: 'ne' } : { title: 'Every Brick Tells a Story', titleLang: 'en' }
+    });
+  }
+}
+</script>
+</body>
+</html>

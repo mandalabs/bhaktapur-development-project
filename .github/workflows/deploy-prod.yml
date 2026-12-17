@@ -22,7 +22,7 @@ jobs:
 
   publish:
     needs: build
-    uses: mandalabs/automation/.github/workflows/multi-arch-publish.yml
+    uses: mandalabs/automation/.github/workflows/multi-arch-publish.yml@v1.4
     with:
       aws_region: ap-south-1
       ecr_repository: bdp/bhaktapurdevelopment-web
@@ -34,7 +34,7 @@ jobs:
 
   deploy:
     needs: [build, publish]
-    uses: mandalabs/automation/.github/workflows/ssh-docker-deploy.yml@v1.5
+    uses: mandalabs/automation/.github/workflows/ssh-docker-deploy.yml@latest
     with:
       ecr_registry: ${{ needs.build.outputs.ecr_registry }}
       ecr_repository: bdp/bhaktapurdevelopment-web

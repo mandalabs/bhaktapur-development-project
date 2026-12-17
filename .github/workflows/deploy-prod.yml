@@ -1,0 +1,55 @@
+name: Deploy to Prod
+
+on:
+  push:
+    branches:
+      - landing-page
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: mandalabs/automation/.github/workflows/docker-build.yml@v1.4
+    with:
+      aws_region: ap-south-1
+      ecr_repository: bdp/bhaktapurdevelopment-web
+      docker_file: docker/Dockerfile
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+  publish:
+    needs: build
+    uses: mandalabs/automation/.github/workflows/multi-arch-publish.yml@v1.4
+    with:
+      aws_region: ap-south-1
+      ecr_repository: bdp/bhaktapurdevelopment-web
+      ecr_registry: ${{ needs.build.outputs.ecr_registry }}
+      image_tag: ${{ needs.build.outputs.image_tag }}
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+  deploy:
+    needs: [build, publish]
+    uses: mandalabs/automation/.github/workflows/ssh-docker-deploy.yml@v1.5
+    with:
+      ecr_registry: ${{ needs.build.outputs.ecr_registry }}
+      ecr_repository: bdp/bhaktapurdevelopment-web
+      image_tag: ${{ needs.build.outputs.image_tag }}
+      memory: 64m
+      networks: frontend
+      container_name: bhaktapurdevelopment-web
+      labels: |
+        project=bdp
+        service=bdp/bhaktapurdevelopment-web
+        env=prod
+      container_env: |
+        VIRTUAL_HOST_1=https://bhaktapurdevelopmentproject.com
+        VIRTUAL_HOST_2=https://www.bhaktapurdevelopmentproject.com
+    secrets:
+      SSH_HOST: ${{ secrets.DEV_SSH_HOST }}
+      SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}

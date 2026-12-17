@@ -1,0 +1,301 @@
+/* ==========================================================
+   Bhaktapur Development Project — Launch page
+   ========================================================== */
+
+/* The page always fills exactly one screen. Sizes scale with the smaller of
+   the viewport's width and height, and the drawing takes the space left over. */
+:root {
+  --sand: #ebe7d7;
+  --sand-line: #c7c0aa;
+  --brand-red: #c00320;
+  --ink: #000000;
+  --ink-soft: #1c1c1c;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  --vh: 1vh;
+  --gutter: clamp(16px, 4.2vw, 120px);
+  --space: clamp(8px, calc(var(--vh) * 2), 32px);
+
+  --fs-title: clamp(1.75rem, min(5vw, calc(var(--vh) * 10)), 8rem);
+  --fs-body: clamp(0.875rem, min(1.45vw, calc(var(--vh) * 2.8)), 2rem);
+  --fs-logo: clamp(0.8125rem, min(1.25vw, calc(var(--vh) * 2.4)), 1.625rem);
+  --fs-tagline: clamp(0.75rem, min(1.1vw, calc(var(--vh) * 2.1)), 1.375rem);
+  --logo-h: clamp(28px, calc(var(--vh) * 6.5), 56px);
+}
+
+@supports (height: 1svh) {
+  :root {
+    --vh: 1svh;
+  }
+}
+
+/* Portrait screens: text above, drawing below */
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --fs-title: clamp(1.5rem, min(8.5vw, calc(var(--vh) * 5.5)), 6rem);
+    --fs-body: clamp(0.875rem, min(4.2vw, calc(var(--vh) * 2.2)), 1.75rem);
+    --fs-logo: clamp(0.8125rem, min(3.8vw, calc(var(--vh) * 2)), 1.5rem);
+    --fs-tagline: clamp(0.75rem, min(3.3vw, calc(var(--vh) * 1.7)), 1.25rem);
+    --logo-h: clamp(28px, min(11vw, calc(var(--vh) * 6)), 56px);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--sand);
+}
+
+a {
+  color: var(--brand-red);
+}
+a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Page ---------- */
+.page {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sand) url("../images/background.jpg") center / cover;
+  color: var(--ink);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap; /* tagline drops below the logo when it can't fit beside it */
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  padding: var(--space) var(--gutter);
+  border-bottom: 1px solid var(--sand-line);
+}
+
+.logo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: var(--fs-logo);
+  text-decoration: none;
+  color: var(--ink);
+}
+.logo:hover {
+  color: var(--ink);
+}
+
+.logo-mark {
+  display: grid;
+  grid-template-columns: 1.53em 1.53em;
+  grid-template-rows: 0.765em 0.765em;
+  gap: 0.18em;
+}
+.logo-mark .fill {
+  background: currentColor;
+}
+.logo-mark .outline {
+  border: 1px solid currentColor;
+}
+
+.logo-text {
+  line-height: 1;
+}
+.logo-title {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+}
+.logo-sub {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.55em;
+  font-size: 0.53em;
+  font-weight: 500;
+}
+.logo-sub .gap {
+  width: 0.45em;
+}
+
+.tagline {
+  margin: 0;
+  font-size: var(--fs-tagline);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space) clamp(24px, 4vw, 96px);
+  align-items: center;
+  padding: var(--space) var(--gutter);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 1.5);
+  min-width: 0;
+}
+
+.hero-text h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.08;
+  white-space: nowrap;
+  color: var(--brand-red);
+}
+
+.hero-text p {
+  margin: 0;
+  max-width: 27em;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .hero-text {
+    gap: var(--space);
+  }
+  .hero-text p {
+    max-width: 34em;
+    line-height: 1.45;
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  flex: none;
+  padding: var(--space) var(--gutter);
+  border-top: 1px solid var(--sand-line);
+}
+
+.partners {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 3.5vw, 48px);
+}
+.partners img {
+  display: block;
+  width: auto;
+}
+.logo-bm  { height: var(--logo-h); }
+.logo-giz { height: calc(var(--logo-h) * 1.4); } /* wide two-part logo: needs more height to be legible */
+.logo-bmz { height: calc(var(--logo-h) * 0.86); }
+
+/* ==========================================================
+   Chyasilin Mandap drawing: draws itself in, then comes alive
+   ========================================================== */
+.md-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  cursor: default;
+}
+
+.md-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: brightness(0.45) saturate(1.4);
+}
+.md-svg * {
+  transform-box: fill-box;
+}
+.md-svg .md-bell {
+  transform-box: view-box;
+}
+.md-hov {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .md-hov {
+    animation: mdIn 0.8s ease 3.2s both;
+  }
+  .md-d *:not(g) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: mdDraw 1.6s ease forwards;
+  }
+  .md-d1 * { animation-delay: 0.6s !important; }
+  .md-d2 * { animation-delay: 0.9s !important; }
+  .md-d3 * { animation-delay: 1.2s !important; }
+  .md-d4 * { animation-delay: 1.5s !important; }
+  .md-d5 * { animation-delay: 1.8s !important; }
+  .md-d6 * { animation-delay: 2.1s !important; }
+
+  .md-bell {
+    animation: mdSwing 1.6s ease-in-out infinite;
+  }
+  .md-bell.b1,
+  .md-bell.b4 { animation-delay: -0.5s; }
+  .md-bell.b2,
+  .md-bell.b5 { animation-delay: -1s; }
+
+  .md-fringe {
+    transform-origin: 50% 0;
+    animation: mdFringe 1.4s ease-in-out infinite;
+  }
+  .md-bird {
+    animation: mdBird 3.2s ease-out infinite;
+  }
+  .md-bird.p1 { animation-delay: 0.5s; }
+  .md-bird.p2 { animation-delay: 1.1s; }
+}
+
+@keyframes mdDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes mdIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mdSwing {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes mdFringe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.35); }
+}
+@keyframes mdBird {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(60px, -120px); opacity: 0; }
+}

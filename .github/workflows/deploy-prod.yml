@@ -22,7 +22,7 @@ jobs:
 
   publish:
     needs: build
-    uses: mandalabs/automation/.github/workflows/multi-arch-publish.yml@v1.4
+    uses: mandalabs/automation/.github/workflows/multi-arch-publish.yml
     with:
       aws_region: ap-south-1
       ecr_repository: bdp/bhaktapurdevelopment-web
